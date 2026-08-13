@@ -10,7 +10,7 @@ public class PlatformZone : MonoBehaviour
     {
         if (patient.Color == zoneColor)
         {
-            ScoreManager.Instance.Increment();
+            ScoreManager.Instance.Increment(patient.Color);
             PatientPool.Instance.Release(patient);
         }
         else

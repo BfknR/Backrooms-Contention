@@ -1,17 +1,17 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TestScript : MonoBehaviour
 {
     [SerializeField] private GameConfig gameConfig;
     [SerializeField] private GameManager gameManager;
-
+    [SerializeField] private int testRedCount = 5;
+    [SerializeField] private int testBlueCount = 3;
 
     private void OnGUI()
     {
         if (GUI.Button(new Rect(20, 20, 160, 60), "Game Start"))
-        {
             gameManager.StartGame();
-        }
         if (GUI.Button(new Rect(20, 90, 160, 60), "Start Timer"))
             DifficultyController.Instance.StartTimer();
 
@@ -23,6 +23,13 @@ public class TestScript : MonoBehaviour
 
         if (GUI.Button(new Rect(20, 300, 160, 60), "Spawn Blue"))
             SpawnTestPatient(PatientColor.Blue);
+        if (GUI.Button(new Rect(20, 370, 160, 60), "Set Score"))
+        {
+            for (int i = 0; i < testRedCount; i++)
+                ScoreManager.Instance.Increment(PatientColor.Red);
+            for (int i = 0; i < testBlueCount; i++)
+                ScoreManager.Instance.Increment(PatientColor.Blue);
+        }
     }
 
     private void SpawnTestPatient(PatientColor color)

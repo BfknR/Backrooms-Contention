@@ -9,6 +9,8 @@ public class ScoreManager : MonoBehaviour
 
     public int CurrentScore { get; private set; }
     public int HighScore { get; private set; }
+    public int RedCount { get; private set; }
+    public int BlueCount { get; private set; }
     public event Action<int> OnScoreChanged;
 
     private void Awake()
@@ -41,8 +43,11 @@ public class ScoreManager : MonoBehaviour
             CheckHighScore();
     }
 
-    public void Increment()
+    public void Increment(PatientColor color)
     {
+        if(color == PatientColor.Red) RedCount++;
+        else if(color == PatientColor.Blue) BlueCount++;
+
         CurrentScore++;
         OnScoreChanged?.Invoke(CurrentScore);
     }
@@ -50,6 +55,7 @@ public class ScoreManager : MonoBehaviour
     private void ResetScore()
     {
         CurrentScore = 0;
+        RedCount = BlueCount = 0;
         OnScoreChanged?.Invoke(CurrentScore);
     }
 
