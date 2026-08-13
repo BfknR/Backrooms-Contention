@@ -1,8 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(PatientMovement), typeof(PatientTimer))]
 public class Patient : MonoBehaviour
 {
+    [SerializeField] private AudioClip grabVoiceClip;
     public PatientColor Color { get; private set; }
 
     private PatientMovement _movement;
@@ -64,6 +66,7 @@ public class Patient : MonoBehaviour
         _isFrozen = true;
         _movement.Freeze();
         _collider.enabled = false;
+        AudioManager.Instance.PlayVoice(grabVoiceClip);
     } 
     public void Unfreeze()
     {

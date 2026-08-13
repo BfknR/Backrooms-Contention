@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f557865047271456db26481f6b4f3623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Patient
+  grabVoiceClip: {fileID: 8300000, guid: ec40659dc70764b69a8d3ecda7c6b3d3, type: 3}
 --- !u!114 &6750273004503988962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,7 +173,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 52.079998, y: 44.149998}
+    oldSize: {x: 1.302, y: 1.1037501}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
