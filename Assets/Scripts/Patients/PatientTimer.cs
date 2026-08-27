@@ -8,6 +8,8 @@ public class PatientTimer : MonoBehaviour
     private float elapsedTime;
     private bool _isRunning = false;
     public event Action OnTimeout;
+    public float ElapsedPercent => elapsedTime / gameConfig.baseTimeoutSeconds;
+
 
     public void Initialize()
     {

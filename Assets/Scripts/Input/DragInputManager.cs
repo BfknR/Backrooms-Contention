@@ -54,7 +54,6 @@ public class DragInputManager : MonoBehaviour
         {
             _heldPatient = patient;
             _heldPatient.Freeze();
-            Debug.Log(hit.GetComponent<Patient>().name);
         }
     }
 

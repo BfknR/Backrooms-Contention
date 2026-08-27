@@ -1,10 +1,11 @@
+using Spine.Unity;
 using UnityEngine;
 
 public class RecapPatient : MonoBehaviour
 {
     public void SetColor(PatientColor color)
     {
-        if (TryGetComponent<SpriteRenderer>(out var spriteRenderer))
-            spriteRenderer.color = color == PatientColor.Red ? Color.red : Color.blue;
+        SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
+        patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
     }
 }

@@ -1,0 +1,86 @@
+
+patient.png
+size: 3468,2543
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+05.left_hand
+  rotate: false
+  xy: 2, 12
+  size: 1586, 1556
+  orig: 5927, 5927
+  offset: 270, 1358
+  index: -1
+06.right_hand
+  rotate: false
+  xy: 1590, 2
+  size: 1593, 1560
+  orig: 5927, 5927
+  offset: 4054, 1344
+  index: -1
+08.left_leg
+  rotate: true
+  xy: 1739, 1564
+  size: 977, 1727
+  orig: 5927, 5927
+  offset: 1985, 757
+  index: -1
+09.right_leg
+  rotate: true
+  xy: 2, 1570
+  size: 971, 1735
+  orig: 5927, 5927
+  offset: 2971, 750
+  index: -1
+
+patient2.png
+size: 2830,3939
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+02.normal_head
+  rotate: false
+  xy: 2, 2
+  size: 2826, 3935
+  orig: 5927, 5927
+  offset: 1601, 1402
+  index: -1
+
+patient3.png
+size: 2830,3939
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+04.blue_head
+  rotate: false
+  xy: 2, 2
+  size: 2826, 3935
+  orig: 5927, 5927
+  offset: 1601, 1402
+  index: -1
+
+patient4.png
+size: 2830,3939
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+03.red_head
+  rotate: false
+  xy: 2, 2
+  size: 2826, 3935
+  orig: 5927, 5927
+  offset: 1601, 1402
+  index: -1
+
+patient5.png
+size: 3186,3130
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+07.backpack
+  rotate: false
+  xy: 2, 2
+  size: 3182, 3126
+  orig: 5927, 5927
+  offset: 1449, 1721
+  index: -1

@@ -1,3 +1,4 @@
+using Spine.Unity;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -25,7 +26,7 @@ public class Patient : MonoBehaviour
     {
         Color = color;
         _entryTarget = entryTarget;
-        DEBUG_SetColor(color);
+        SetColor(color);
 
         _isEntering = true;
         _isFrozen = false;
@@ -58,7 +59,7 @@ public class Patient : MonoBehaviour
 
     private void HandleTimeout()
     {
-        GameStateManager.Instance.SetState(GameState.GameOver);
+        //GameStateManager.Instance.SetState(GameState.GameOver);
         PatientPool.Instance.Release(this);
     }
 
@@ -75,9 +76,9 @@ public class Patient : MonoBehaviour
         _collider.enabled = true;
     }
 
-    public void DEBUG_SetColor(PatientColor color)
+    public void SetColor(PatientColor color)
     {
-        Color = color;
-        gameObject.GetComponent<SpriteRenderer>().color = color == PatientColor.Red ? UnityEngine.Color.red : UnityEngine.Color.blue;
+        SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
+        patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
     }
 }
