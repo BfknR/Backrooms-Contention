@@ -5,8 +5,11 @@ public class TestScript : MonoBehaviour
 {
     [SerializeField] private GameConfig gameConfig;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private DialogueUI dialogueUI;
     [SerializeField] private int testRedCount = 5;
     [SerializeField] private int testBlueCount = 3;
+
+    private int testNumber = 1;
 
     private void OnGUI()
     {
@@ -30,7 +33,13 @@ public class TestScript : MonoBehaviour
             for (int i = 0; i < testBlueCount; i++)
                 ScoreManager.Instance.Increment(PatientColor.Blue);
         }
+        if(GUI.Button(new Rect(20, 440, 160, 60), "Next text"))
+        {
+            NextLine();
+        }
     }
+
+    private void NextLine() => dialogueUI.ShowLine("Test line nº" + testNumber++, true, NextLine);
 
     private void SpawnTestPatient(PatientColor color)
     {

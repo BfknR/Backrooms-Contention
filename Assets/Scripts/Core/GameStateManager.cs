@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum GameState {MainMenu, Playing, GameOver}
+public enum GameState {MainMenu, Tutorial, Playing, GameOver}
 
 public class GameStateManager : MonoBehaviour
 {

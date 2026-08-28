@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +8,8 @@ public class DragInputManager : MonoBehaviour
 
     private void Update()
     {
+        if(InputBlocker.IsBlocking) return;
+
         Vector2? pointerCurrentPos = null;
         bool pointerDown = false;
         bool pointerUp = false;

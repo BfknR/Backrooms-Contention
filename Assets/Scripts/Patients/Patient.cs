@@ -1,11 +1,12 @@
+using System;
 using Spine.Unity;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(PatientMovement), typeof(PatientTimer))]
 public class Patient : MonoBehaviour
 {
     [SerializeField] private AudioClip grabVoiceClip;
+    public event Action OnCorrectlySorted;
     public PatientColor Color { get; private set; }
 
     private PatientMovement _movement;
@@ -81,4 +82,10 @@ public class Patient : MonoBehaviour
         SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
         patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
     }
+
+    public void NotifyCorrectlySorted()
+    {
+        OnCorrectlySorted?.Invoke();
+    }
+
 }
