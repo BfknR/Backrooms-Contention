@@ -7,7 +7,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if(!TutorialController.IsTutorialCompleted || true)
+        ConsentManager.Instance.RequestConsent();
+
+        if(!TutorialController.IsTutorialCompleted)
             GameStateManager.Instance.SetState(GameState.Tutorial);
     }
     private void OnEnable()

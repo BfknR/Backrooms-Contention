@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5720592bc205646e9a860c0f9b102a27, type: 3}
+  m_Name: AdConfig
+  m_EditorClassIdentifier: Assembly-CSharp::AdConfig
+  interstitialAdUnitId: ca-app-pub-7923847931749779/9528623732
+  bannerAdUnitID: ca-app-pub-7923847931749779/5140882665
