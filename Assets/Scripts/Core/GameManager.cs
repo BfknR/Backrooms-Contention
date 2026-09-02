@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
 
         if(!TutorialController.IsTutorialCompleted)
             GameStateManager.Instance.SetState(GameState.Tutorial);
+        else
+            AdMobService.Instance.ShowBanner();
     }
     private void OnEnable()
     {
@@ -27,15 +29,20 @@ public class GameManager : MonoBehaviour
         switch (newState)
         {
             case GameState.Playing:
+                AdMobService.Instance.HideBanner();
                 DifficultyController.Instance.StartTimer();
                 spawnSeeder.StartSeeding();
                 break;
             case GameState.GameOver:
                 PatientPool.Instance.ReleaseAll();
                 DifficultyController.Instance.StopTimer();
+                AdMobService.Instance.ShowInterstitial();
                 break;
             case GameState.Tutorial:
                 tutorialController.StartTutorial();
+                break;
+            case GameState.MainMenu:
+                AdMobService.Instance.ShowBanner();
                 break;
         }
     }
