@@ -3,7 +3,7 @@ using UnityEngine;
 public class DifficultyController : MonoBehaviour
 {
     public static DifficultyController Instance { get; private set; }
-
+    public float SecondDoorActivationTime => difficultyCurves.secondDoorActivationTime; 
     [SerializeField] private DifficultyCurves difficultyCurves;
 
     private float elapsedTime;

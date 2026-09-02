@@ -3,6 +3,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private SpawnSeeder spawnSeeder;
+    [SerializeField] private DoorActivationController doorActivationController;
     [SerializeField] private TutorialController tutorialController;
 
     private void Start()
@@ -32,6 +33,7 @@ public class GameManager : MonoBehaviour
                 AdMobService.Instance.HideBanner();
                 DifficultyController.Instance.StartTimer();
                 spawnSeeder.StartSeeding();
+                doorActivationController.ResetAndStart();
                 break;
             case GameState.GameOver:
                 PatientPool.Instance.ReleaseAll();

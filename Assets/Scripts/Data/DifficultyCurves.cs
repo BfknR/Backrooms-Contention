@@ -5,4 +5,6 @@ public class DifficultyCurves : ScriptableObject
 {
     public AnimationCurve spawnIntervalCurve;
     public AnimationCurve speedCurve;
+
+    public float secondDoorActivationTime;
 }

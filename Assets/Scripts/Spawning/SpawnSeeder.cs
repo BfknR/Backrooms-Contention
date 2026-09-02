@@ -45,7 +45,6 @@ public class SpawnSeeder : MonoBehaviour
         {
             _isSeeding = false;
             topDoor.SetActive(true);
-            bottomDoor.SetActive(true);
         }
     }
 

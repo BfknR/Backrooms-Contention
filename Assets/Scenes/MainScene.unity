@@ -1076,6 +1076,7 @@ GameObject:
   m_Component:
   - component: {fileID: 339952873}
   - component: {fileID: 339952872}
+  - component: {fileID: 339952874}
   m_Layer: 0
   m_Name: SPAWN_MANAGER
   m_TagString: Untagged
@@ -1126,6 +1127,19 @@ Transform:
   - {fileID: 296715772}
   m_Father: {fileID: 1339033981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &339952874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339952871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c370874eba13487488dacf5a35c73ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorActivationController
+  secondDoor: {fileID: 178619586}
 --- !u!1 &403334075
 GameObject:
   m_ObjectHideFlags: 0
@@ -2083,6 +2097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdMobService
   adConfig: {fileID: 11400000, guid: 7a6783e3c06c24cce95b23cb11d26907, type: 2}
+  showAdEveryNLosses: 3
 --- !u!1 &921290854
 GameObject:
   m_ObjectHideFlags: 0
@@ -2350,6 +2365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   spawnSeeder: {fileID: 339952872}
+  doorActivationController: {fileID: 339952874}
   tutorialController: {fileID: 966574246}
 --- !u!114 &966574244
 MonoBehaviour:
