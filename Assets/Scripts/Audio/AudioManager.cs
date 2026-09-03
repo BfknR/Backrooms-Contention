@@ -59,4 +59,15 @@ public class AudioManager : MonoBehaviour
         voiceSource.pitch = Random.Range(0.85f, 1.15f);
         voiceSource.PlayOneShot(clip);
     }
+
+    public void ToggleSounds()
+    {
+        sfxSource.mute = !sfxSource.mute;
+        voiceSource.mute = !voiceSource.mute;
+    }
+
+    public void ToggleMusic()
+    {
+        musicSource.mute = !musicSource.mute;
+    }
 }

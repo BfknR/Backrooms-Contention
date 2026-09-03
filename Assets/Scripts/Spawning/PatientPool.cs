@@ -48,6 +48,7 @@ public class PatientPool : MonoBehaviour
     public void Release(Patient patient)
     {
         _activePatients.Remove(patient);
+        patient.Unfreeze();
         patient.gameObject.SetActive(false);
         pool.Enqueue(patient);
     }
