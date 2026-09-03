@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
             case GameState.GameOver:
                 PatientPool.Instance.ReleaseAll();
                 DifficultyController.Instance.StopTimer();
+                AnalyticsService.Instance.LogEvent("game_over", "score", (long)ScoreManager.Instance.CurrentScore);
                 AdMobService.Instance.ShowInterstitial();
                 break;
             case GameState.Tutorial:
@@ -52,5 +53,6 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         GameStateManager.Instance.SetState(GameState.Playing);
+        AnalyticsService.Instance.LogEvent("game_started");
     }
 }

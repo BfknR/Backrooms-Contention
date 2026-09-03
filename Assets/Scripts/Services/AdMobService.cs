@@ -86,8 +86,11 @@ public class AdMobService : MonoBehaviour, IAdsService
         lossCount = 0;
         PlayerPrefs.SetInt(LossCountKey, lossCount);
 
-       if(interstitialAd != null && interstitialAd.CanShowAd())
-        interstitialAd.Show();
+        if(interstitialAd != null && interstitialAd.CanShowAd())
+        {
+            interstitialAd.Show();
+            AnalyticsService.Instance.LogEvent("ad_shown");
+        }
     }
     public void ShowBanner()
     {
