@@ -8,13 +8,14 @@ public class RecapController : MonoBehaviour
 {
     private readonly List<RecapPatient> spawnedRecapPatients = new List<RecapPatient>();
     [SerializeField] private RecapPatient recapPatientPrefab;
+    [SerializeField] private RectTransform recapContainer;
 
-    [SerializeField] private Transform redPileTarget;
-    [SerializeField] private Transform bluePileTarget;
-    [SerializeField] private float spacing = 0.6f;
+    [SerializeField] private RectTransform redPileTarget;
+    [SerializeField] private RectTransform bluePileTarget;
+    [SerializeField] private float spacing = 100f; 
     [SerializeField] private int maxPerRow = 8;
 
-    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private RectTransform spawnPoint;
     [SerializeField] private float spawnInterval = 0.05f;
     [SerializeField] private float flyDuration = 0.4f;
 
@@ -24,6 +25,7 @@ public class RecapController : MonoBehaviour
     {
         GameStateManager.Instance.OnStateChanged += HandleStateChanged;
     }
+
     private void OnDisable()
     {
         GameStateManager.Instance.OnStateChanged -= HandleStateChanged;
@@ -31,17 +33,17 @@ public class RecapController : MonoBehaviour
 
     private void HandleStateChanged(GameState newState)
     {
-        if(newState == GameState.GameOver)
+        if (newState == GameState.GameOver)
             StartCoroutine(PlayRecap());
         else
             ClearRecap();
     }
 
-    private Vector3 GetGridPosition(Vector3 origin, int index)
+    private Vector2 GetGridPosition(Vector2 origin, int index)
     {
         int row = index / maxPerRow;
         int col = index % maxPerRow;
-        return origin + new Vector3(col * spacing, -row * spacing, 0f);
+        return origin + new Vector2(col * spacing, -row * spacing);
     }
 
     private IEnumerator PlayRecap()
@@ -51,33 +53,35 @@ public class RecapController : MonoBehaviour
 
         for (int i = 0; i < red; i++)
         {
-            SpawnRecapPatient(PatientColor.Red, GetGridPosition(redPileTarget.position, i));
+            SpawnRecapPatient(PatientColor.Red, GetGridPosition(redPileTarget.anchoredPosition, i));
             yield return new WaitForSeconds(spawnInterval);
         }
 
         for (int i = 0; i < blue; i++)
         {
-            SpawnRecapPatient(PatientColor.Blue, GetGridPosition(bluePileTarget.position, i));
+            SpawnRecapPatient(PatientColor.Blue, GetGridPosition(bluePileTarget.anchoredPosition, i));
             yield return new WaitForSeconds(spawnInterval);
         }
 
         yield return new WaitForSeconds(flyDuration);
-        GameStateManager.Instance.SetState(GameState.GameOver);
         OnRecapFinished?.Invoke();
     }
 
-    private void SpawnRecapPatient(PatientColor color, Vector3 targetPosition)
+    private void SpawnRecapPatient(PatientColor color, Vector2 targetAnchoredPos)
     {
-        RecapPatient recap = Instantiate(recapPatientPrefab, spawnPoint.position, Quaternion.identity);
+        RecapPatient recap = Instantiate(recapPatientPrefab, recapContainer);
+        RectTransform rt = recap.GetComponent<RectTransform>();
+        rt.anchoredPosition = spawnPoint.anchoredPosition;
+
         recap.SetColor(color);
-        recap.transform.DOMove(targetPosition, flyDuration).SetEase(Ease.OutBack);
+        rt.DOAnchorPos(targetAnchoredPos, flyDuration).SetEase(Ease.OutBack);
         spawnedRecapPatients.Add(recap);
     }
 
     public void ClearRecap()
     {
         foreach (RecapPatient recap in spawnedRecapPatients)
-        Destroy(recap.gameObject);
+            Destroy(recap.gameObject);
         spawnedRecapPatients.Clear();
     }
 }

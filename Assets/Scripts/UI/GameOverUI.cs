@@ -21,14 +21,16 @@ public class GameOverUI : MonoBehaviour
 
     private void HandleRecapFinished()
     {
-        gameOverPanel.SetActive(GameStateManager.Instance.CurrentState == GameState.GameOver);
-
-        finalScoreText.text = ScoreManager.Instance.CurrentScore.ToString();
-        highScoreText.text = ScoreManager.Instance.HighScore.ToString();
+        finalScoreText.text = ScoreManager.Instance.CurrentScore.ToString() + "!";
     }
     private void HandleStateChanged(GameState newState)
     {
-        if(newState != GameState.GameOver)
+        if(newState == GameState.GameOver)
+        {
+            gameOverPanel.SetActive(true);
+            highScoreText.text = ScoreManager.Instance.HighScore.ToString();
+        }
+        else
             gameOverPanel.SetActive(false);
     }
 

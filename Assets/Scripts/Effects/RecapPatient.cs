@@ -5,7 +5,7 @@ public class RecapPatient : MonoBehaviour
 {
     public void SetColor(PatientColor color)
     {
-        SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
-        patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
+        SkeletonGraphic patient = GetComponent<SkeletonGraphic>();
+        patient.Skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
     }
 }

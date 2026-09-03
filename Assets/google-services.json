@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "743651474003",
+    "project_id": "backrooms-contention-program",
+    "storage_bucket": "backrooms-contention-program.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:743651474003:android:32e7cddcccaa4999f9e4a6",
+        "android_client_info": {
+          "package_name": "dev.ajproductions.backroomscontentionprogram"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYz9rn9pjY2IAImV90tO-yePmdj0XUc0o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
