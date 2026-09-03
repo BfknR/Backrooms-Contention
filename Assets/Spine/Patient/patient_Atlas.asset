@@ -12,10 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
   m_Name: patient_Atlas
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SpineAtlasAsset
-  atlasFile: {fileID: 4900000, guid: 94e9b1d48c8b94962b299a8053a29f7e, type: 3}
+  atlasFile: {fileID: 4900000, guid: dd7e54e3c4d024f168a5653146570129, type: 3}
   materials:
-  - {fileID: 2100000, guid: 87785be67d55e433fa46f303c9cb1f31, type: 2}
-  - {fileID: 2100000, guid: c4686ab0065a248f0b54e4bea55572cf, type: 2}
-  - {fileID: 2100000, guid: 52291dd76d06840fa84efab523da134b, type: 2}
-  - {fileID: 2100000, guid: 93da43e45ccb74973bd3f9f59af86b3f, type: 2}
-  - {fileID: 2100000, guid: 3352daf57cdf243e4905dd304896cd32, type: 2}
+  - {fileID: 2100000, guid: be0142bcd790a443bbdd7075e3931433, type: 2}
+  - {fileID: 2100000, guid: f60b4b7c7834540a581af8bf2088c8e9, type: 2}

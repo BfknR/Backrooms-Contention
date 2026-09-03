@@ -1,86 +1,82 @@
 
 patient.png
-size: 3468,2543
+size: 3942,3614
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
+01.head_hand
+  rotate: true
+  xy: 1738, 2934
+  size: 678, 882
+  orig: 2964, 2964
+  offset: 1698, 1508
+  index: -1
+02.normal_head
+  rotate: true
+  xy: 801, 1418
+  size: 1414, 1968
+  orig: 2964, 2964
+  offset: 800, 701
+  index: -1
+03.red_head
+  rotate: true
+  xy: 2, 2
+  size: 1414, 1968
+  orig: 2964, 2964
+  offset: 800, 701
+  index: -1
+04.blue_head
+  rotate: true
+  xy: 1972, 2
+  size: 1414, 1968
+  orig: 2964, 2964
+  offset: 800, 701
+  index: -1
 05.left_hand
   rotate: false
-  xy: 2, 12
-  size: 1586, 1556
-  orig: 5927, 5927
-  offset: 270, 1358
+  xy: 2622, 2834
+  size: 793, 778
+  orig: 2964, 2964
+  offset: 135, 679
   index: -1
 06.right_hand
   rotate: false
-  xy: 1590, 2
-  size: 1593, 1560
-  orig: 5927, 5927
-  offset: 4054, 1344
+  xy: 2, 2344
+  size: 797, 780
+  orig: 2964, 2964
+  offset: 2027, 672
   index: -1
 08.left_leg
   rotate: true
-  xy: 1739, 1564
-  size: 977, 1727
-  orig: 5927, 5927
-  offset: 1985, 757
+  xy: 872, 3123
+  size: 489, 864
+  orig: 2964, 2964
+  offset: 992, 378
   index: -1
 09.right_leg
   rotate: true
-  xy: 2, 1570
-  size: 971, 1735
-  orig: 5927, 5927
-  offset: 2971, 750
+  xy: 2, 3126
+  size: 486, 868
+  orig: 2964, 2964
+  offset: 1485, 375
   index: -1
 
 patient2.png
-size: 2830,3939
-format: RGBA8888
-filter: Linear,Linear
-repeat: none
-02.normal_head
-  rotate: false
-  xy: 2, 2
-  size: 2826, 3935
-  orig: 5927, 5927
-  offset: 1601, 1402
-  index: -1
-
-patient3.png
-size: 2830,3939
-format: RGBA8888
-filter: Linear,Linear
-repeat: none
-04.blue_head
-  rotate: false
-  xy: 2, 2
-  size: 2826, 3935
-  orig: 5927, 5927
-  offset: 1601, 1402
-  index: -1
-
-patient4.png
-size: 2830,3939
-format: RGBA8888
-filter: Linear,Linear
-repeat: none
-03.red_head
-  rotate: false
-  xy: 2, 2
-  size: 2826, 3935
-  orig: 5927, 5927
-  offset: 1601, 1402
-  index: -1
-
-patient5.png
-size: 3186,3130
+size: 3959,2832
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
 07.backpack
-  rotate: false
+  rotate: true
+  xy: 2393, 1238
+  size: 1592, 1564
+  orig: 2964, 2964
+  offset: 724, 860
+  index: -1
+10.dead
+  rotate: true
   xy: 2, 2
-  size: 3182, 3126
-  orig: 5927, 5927
-  offset: 1449, 1721
+  size: 2828, 2389
+  orig: 2964, 2964
+  offset: 66, 295
   index: -1

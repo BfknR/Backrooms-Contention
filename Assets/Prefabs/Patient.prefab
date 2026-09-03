@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5320590776690132976}
   - component: {fileID: 2508512243249569108}
   - component: {fileID: 6750273004503988962}
+  - component: {fileID: 2224862003417268901}
   m_Layer: 0
   m_Name: Patient
   m_TagString: Untagged
@@ -36,7 +37,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.025, y: 0.025, z: 0.02}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4850914571841863103}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7389803079531340596
@@ -72,10 +74,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 87785be67d55e433fa46f303c9cb1f31, type: 2}
-  - {fileID: 2100000, guid: 3352daf57cdf243e4905dd304896cd32, type: 2}
-  - {fileID: 2100000, guid: 87785be67d55e433fa46f303c9cb1f31, type: 2}
-  - {fileID: 2100000, guid: c4686ab0065a248f0b54e4bea55572cf, type: 2}
+  - {fileID: 2100000, guid: be0142bcd790a443bbdd7075e3931433, type: 2}
+  - {fileID: 2100000, guid: f60b4b7c7834540a581af8bf2088c8e9, type: 2}
+  - {fileID: 2100000, guid: be0142bcd790a443bbdd7075e3931433, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -111,7 +112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonAnimation
-  skeletonDataAsset: {fileID: 11400000, guid: a6cbbf81841dc43eb8fd7c0cb4820e99, type: 2}
+  skeletonDataAsset: {fileID: 11400000, guid: 0e4a1f45012954d4d8301f435726b2f1, type: 2}
   initialSkinName: 01_normal
   initialFlipX: 0
   initialFlipY: 0
@@ -133,7 +134,7 @@ MonoBehaviour:
     materialsInsideMask: []
     materialsOutsideMask: []
   disableRenderingOnOverride: 1
-  _animationName: animation
+  _animationName: walk
   loop: 1
   timeScale: 1
 --- !u!61 &-1387904141036925042
@@ -195,6 +196,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Patient
   grabVoiceClip: {fileID: 8300000, guid: ec40659dc70764b69a8d3ecda7c6b3d3, type: 3}
+  spirit: {fileID: 6500343072178092946}
 --- !u!114 &5320590776690132976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,3 +240,148 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatientMovement
   noiseFrequency: 0.3
   gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
+--- !u!114 &2224862003417268901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2744343927612665805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d8d2f3a50b846c9ac4ce8f00233e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientDeathAnimation
+  patientSkeleton: {fileID: 144608744586827668}
+  ghostSkeleton: {fileID: 6500343072178092946}
+  ghostRiseDistance: 2
+  ghostRiseDuration: 2
+--- !u!1 &8147525422780550955
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4850914571841863103}
+  - component: {fileID: 7895237531839458298}
+  - component: {fileID: 1930426902483324009}
+  - component: {fileID: 6500343072178092946}
+  m_Layer: 0
+  m_Name: Spine GameObject (spirit)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4850914571841863103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8147525422780550955}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 34.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1.2499999}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 276126360546539361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &7895237531839458298
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8147525422780550955}
+  m_Mesh: {fileID: 0}
+--- !u!23 &1930426902483324009
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8147525422780550955}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0a6dbb9b049554fdf99353dfbd5b7476, type: 2}
+  - {fileID: 2100000, guid: 32e7560b90bd4428e9631d3c6137e6b9, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6500343072178092946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8147525422780550955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonAnimation
+  skeletonDataAsset: {fileID: 11400000, guid: ffdd491f6f3c241d884490d80de6b1b5, type: 2}
+  initialSkinName: 01.red
+  initialFlipX: 0
+  initialFlipY: 0
+  updateWhenInvisible: 3
+  separatorSlotNames: []
+  zSpacing: 0
+  useClipping: 1
+  immutableTriangles: 0
+  pmaVertexColors: 1
+  clearStateOnDisable: 0
+  tintBlack: 0
+  singleSubmesh: 0
+  fixDrawOrder: 0
+  addNormals: 0
+  calculateTangents: 0
+  maskInteraction: 0
+  maskMaterials:
+    materialsMaskDisabled: []
+    materialsInsideMask: []
+    materialsOutsideMask: []
+  disableRenderingOnOverride: 1
+  _animationName: flagelante
+  loop: 1
+  timeScale: 1

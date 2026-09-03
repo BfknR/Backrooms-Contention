@@ -6,11 +6,14 @@ using UnityEngine;
 public class Patient : MonoBehaviour
 {
     [SerializeField] private AudioClip grabVoiceClip;
+    [SerializeField] private SkeletonAnimation spirit;
+
     public event Action OnCorrectlySorted;
     public PatientColor Color { get; private set; }
 
     private PatientMovement _movement;
     private PatientTimer _timer;
+    private PatientDeathAnimation _deathAnimation;
     private Vector3 _entryTarget;
     private bool _isEntering;
     private bool _isFrozen;
@@ -20,6 +23,7 @@ public class Patient : MonoBehaviour
     {
         _movement = GetComponent<PatientMovement>();
         _timer = GetComponent<PatientTimer>();
+        _deathAnimation = GetComponent<PatientDeathAnimation>();
         _collider = GetComponent<Collider2D>();
     }
 
@@ -51,16 +55,25 @@ public class Patient : MonoBehaviour
     private void OnEnable()
     {
         _timer.OnTimeout += HandleTimeout;
+        _deathAnimation.OnDeathAnimationComplete += TriggerGameOver;
     }
 
     private void OnDisable()
     {
         _timer.OnTimeout -= HandleTimeout;
+        _deathAnimation.OnDeathAnimationComplete -= TriggerGameOver;
     }
 
     private void HandleTimeout()
     {
-        //GameStateManager.Instance.SetState(GameState.GameOver);
+        _movement.Freeze();
+        _collider.enabled = false;
+        _deathAnimation.Play();
+    }
+
+    private void TriggerGameOver()
+    {
+        GameStateManager.Instance.SetState(GameState.GameOver);
         PatientPool.Instance.Release(this);
     }
 
@@ -81,6 +94,8 @@ public class Patient : MonoBehaviour
     {
         SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
         patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
+        spirit.skeleton.SetSkin(color == PatientColor.Blue ? "02.blue" : "01.red");
+        spirit.gameObject.SetActive(false);
     }
 
     public void NotifyCorrectlySorted()

@@ -1,0 +1,53 @@
+
+spirit.png
+size: 3044,3464
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+01.eyes
+  rotate: false
+  xy: 2, 3036
+  size: 1225, 426
+  orig: 4445, 4445
+  offset: 1611, 2893
+  index: -1
+02.red_head
+  rotate: false
+  xy: 1229, 1733
+  size: 1813, 1729
+  orig: 4445, 4445
+  offset: 1316, 2135
+  index: -1
+04.blue_head
+  rotate: false
+  xy: 2, 2
+  size: 1813, 1729
+  orig: 4445, 4445
+  offset: 1316, 2135
+  index: -1
+
+spirit2.png
+size: 2228,3887
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+03.red_spirit
+  rotate: false
+  xy: 2, 2
+  size: 2224, 3883
+  orig: 4445, 4445
+  offset: 1109, 440
+  index: -1
+
+spirit3.png
+size: 2228,3887
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+05.blue_spirit
+  rotate: false
+  xy: 2, 2
+  size: 2224, 3883
+  orig: 4445, 4445
+  offset: 1109, 440
+  index: -1

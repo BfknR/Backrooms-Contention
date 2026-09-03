@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f2d2659d2078c4c928faff1544502370
+guid: fad9f027be272425db89d1f636a377fb
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -20,6 +20,12 @@ TextureImporter:
   - first:
       213: -2162176533490500808
     second: patient_5
+  - first:
+      213: 4623127612488999534
+    second: patient_6
+  - first:
+      213: -8906477410613968134
+    second: patient_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -131,10 +137,10 @@ TextureImporter:
       name: patient_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1003
-        width: 1584
-        height: 1518
+        x: 5
+        y: 2197
+        width: 1959
+        height: 1415
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,10 +159,10 @@ TextureImporter:
       name: patient_1
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 2032
-        width: 7
-        height: 32
+        x: 1975
+        y: 2197
+        width: 1959
+        height: 1415
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -175,10 +181,10 @@ TextureImporter:
       name: patient_2
       rect:
         serializedVersion: 2
-        x: 1613
-        y: 1023
-        width: 1569
-        height: 1518
+        x: 7
+        y: 511
+        width: 792
+        height: 760
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -197,10 +203,10 @@ TextureImporter:
       name: patient_3
       rect:
         serializedVersion: 2
-        x: 1609
-        y: 1883
-        width: 8
-        height: 25
+        x: 804
+        y: 781
+        width: 1959
+        height: 1415
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -220,9 +226,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 10
-        width: 1718
-        height: 958
+        y: 6
+        width: 860
+        height: 481
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -241,10 +247,10 @@ TextureImporter:
       name: patient_5
       rect:
         serializedVersion: 2
-        x: 1738
-        y: 6
-        width: 1713
-        height: 959
+        x: 871
+        y: 4
+        width: 858
+        height: 481
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -255,6 +261,50 @@ TextureImporter:
       bones: []
       spriteID: 83bfc9306e76ef1e0800000000000000
       internalID: -2162176533490500808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: patient_6
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 6
+        width: 879
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62e4b5b116a82040800000000000000
+      internalID: 4623127612488999534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: patient_7
+      rect:
+        serializedVersion: 2
+        x: 2623
+        y: 16
+        width: 793
+        height: 760
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2405ccbf5d56480800000000000000
+      internalID: -8906477410613968134
       vertices: []
       indices: 
       edges: []
@@ -279,6 +329,8 @@ TextureImporter:
       patient_3: -7638700737857562020
       patient_4: 3440475997855716832
       patient_5: -2162176533490500808
+      patient_6: 4623127612488999534
+      patient_7: -8906477410613968134
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: patient_SkeletonData
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonDataAsset
   atlasAssets:
-  - {fileID: 11400000, guid: 83179fa9d02724c2eaee38f76aacea8b, type: 2}
+  - {fileID: 11400000, guid: 90c76a48c8fe5462a98f410cc12d1ed1, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: b5523c63460b3491bbfff8178de48f9d, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: 8dec5764736a944c8aafcd62c718b467, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0
