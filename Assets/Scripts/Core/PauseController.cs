@@ -13,8 +13,9 @@ public class PauseController : MonoBehaviour
 
     public void Pause()
     {
-            Time.timeScale = 0f;
-            pausePanel.SetActive(true);
-            InputBlocker.SetBlocking(true);
+        AnalyticsService.Instance.LogEvent("game_paused");
+        Time.timeScale = 0f;
+        pausePanel.SetActive(true);
+        InputBlocker.SetBlocking(true);
     }
 }
