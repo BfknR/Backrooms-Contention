@@ -1,5 +1,6 @@
 using System;
 using Spine.Unity;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(PatientMovement), typeof(PatientTimer))]
@@ -7,6 +8,8 @@ public class Patient : MonoBehaviour
 {
     [SerializeField] private AudioClip grabVoiceClip;
     [SerializeField] private SkeletonAnimation spirit;
+    [SerializeField] private string[] walkAnimationNames;
+    [SerializeField] private string grabAnimationName;
 
     public event Action OnCorrectlySorted;
     public PatientColor Color { get; private set; }
@@ -14,10 +17,13 @@ public class Patient : MonoBehaviour
     private PatientMovement _movement;
     private PatientTimer _timer;
     private PatientDeathAnimation _deathAnimation;
+    private SkeletonAnimation _skeletonAnimation;
     private Vector3 _entryTarget;
     private bool _isEntering;
     private bool _isFrozen;
     private Collider2D _collider;
+
+    private string _walkingAnimationName;
 
     private void Awake()
     {
@@ -25,6 +31,7 @@ public class Patient : MonoBehaviour
         _timer = GetComponent<PatientTimer>();
         _deathAnimation = GetComponent<PatientDeathAnimation>();
         _collider = GetComponent<Collider2D>();
+        _skeletonAnimation = GetComponent<SkeletonAnimation>();
     }
 
     public void Initialize(PatientColor color, Vector3 entryTarget)
@@ -32,6 +39,8 @@ public class Patient : MonoBehaviour
         Color = color;
         _entryTarget = entryTarget;
         SetColor(color);
+        _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
+        _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
 
         _isEntering = true;
         _isFrozen = false;
@@ -82,18 +91,19 @@ public class Patient : MonoBehaviour
         _movement.Freeze();
         _collider.enabled = false;
         AudioManager.Instance.PlayVoice(grabVoiceClip);
+        _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
     } 
     public void Unfreeze()
     {
         _isFrozen = false;
         _movement.Unfreeze();   
         _collider.enabled = true;
+        _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
     }
 
     public void SetColor(PatientColor color)
     {
-        SkeletonAnimation patient = GetComponent<SkeletonAnimation>();
-        patient.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
+        _skeletonAnimation.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
         spirit.skeleton.SetSkin(color == PatientColor.Blue ? "02.blue" : "01.red");
         spirit.gameObject.SetActive(false);
     }

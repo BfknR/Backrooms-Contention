@@ -19,6 +19,12 @@ public class PatientWarningEffect : MonoBehaviour
     {
         float percent = patientTimer.ElapsedPercent;
 
+        if (percent >= 1f)
+        {
+            transform.localScale = baseScale;
+            return;
+        }
+
         if (percent >= warningThresholdPercent)
         {
             isWarning = true;
