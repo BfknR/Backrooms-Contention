@@ -785,7 +785,8 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Purchasing: 1
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -810,7 +811,7 @@ PlayerSettings:
   cloudProjectId: 9e9141cf-e5f8-4387-9730-32ce568efabb
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Backrooms Contention
+  projectName: Backrooms Contention Program
   organizationId: unity_dc64eb68358544ad24fa
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
