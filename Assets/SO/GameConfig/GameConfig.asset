@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b26bd18ec5524029bfab286e87106ef, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::GameConfig
-  baseTimeoutSeconds: 5
+  baseTimeoutSeconds: 10
   baseWanderSpeed: 5
   horizontalMarginPercent: 0.3
   verticalMarginPercent: 0.15

@@ -30,6 +30,7 @@ public class ConsentManager : MonoBehaviour
         if(updateError != null)
         {
             // handle error
+            Debug.LogError($"Consent info update error: {updateError.Message}");
             return;
         }
 

@@ -23,7 +23,6 @@ public class ScoreManager : MonoBehaviour
         Instance = this;
 
         HighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
-        HighScore = 10;
     }
 
     public void Increment(PatientColor color)
