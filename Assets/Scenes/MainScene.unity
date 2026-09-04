@@ -985,7 +985,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 407.3534}
+  m_SizeDelta: {x: 0, y: 1440}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &263714408
 MonoBehaviour:
@@ -1002,6 +1002,17 @@ MonoBehaviour:
   dialoguePanel: {fileID: 263714406}
   dialogueText: {fileID: 673299136}
   backgroundTapCatcher: {fileID: 119847313}
+  typeSfxSource: {fileID: 566116247}
+  typeSounds:
+  - {fileID: 8300000, guid: 2ff2ff32be6df4b8abd99ac87c1c0d2e, type: 3}
+  - {fileID: 8300000, guid: 6cfb3c296e7f840dea3508c99facf6ee, type: 3}
+  - {fileID: 8300000, guid: 835cce49bcd28446cb82b369c79b0ff6, type: 3}
+  - {fileID: 8300000, guid: 9d2c5c925d00f47d09c2a9cff954bd4b, type: 3}
+  - {fileID: 8300000, guid: 7d0e8d112c3be400dbe5fa787f34932f, type: 3}
+  charactersPerSecond: 30
+  playSoundEveryNCharacters: 4
+  bounceHeight: 40
+  bounceDuration: 0.15
 --- !u!1 &279846125
 GameObject:
   m_ObjectHideFlags: 0
@@ -3884,7 +3895,8 @@ MonoBehaviour:
     text: 
     blockScreen: 1
   - type: 0
-    text: Look at that guy! He looks... Sick. Move it to the BLUE CONTENTION zone.
+    text: Look at that guy! He looks... Sick. Move it to the <color=blue>BLUE CONTENTION
+      ZONE </color>.
     blockScreen: 1
   - type: 3
     text: 
@@ -3896,7 +3908,8 @@ MonoBehaviour:
     text: 
     blockScreen: 1
   - type: 0
-    text: Another of our explorers coming back! Quick, move them to the RED ZONE.
+    text: Another of our explorers coming back! Quick, move them to the <color=red>RED
+      CONTENTION ZONE</color>.
     blockScreen: 1
   - type: 3
     text: 

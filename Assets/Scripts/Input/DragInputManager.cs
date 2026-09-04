@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class DragInputManager : MonoBehaviour
 {
