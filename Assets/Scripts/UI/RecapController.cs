@@ -19,24 +19,16 @@ public class RecapController : MonoBehaviour
     [SerializeField] private float spawnInterval = 0.05f;
     [SerializeField] private float flyDuration = 0.4f;
 
+    [SerializeField] private CountingText totalCountText;
+    [SerializeField] private CountingText maxRecordText;
+
+    private int _previousMaxRecord;
+
     public event Action OnRecapFinished;
 
-    private void OnEnable()
+    private void Awake()
     {
-        GameStateManager.Instance.OnStateChanged += HandleStateChanged;
-    }
-
-    private void OnDisable()
-    {
-        GameStateManager.Instance.OnStateChanged -= HandleStateChanged;
-    }
-
-    private void HandleStateChanged(GameState newState)
-    {
-        if (newState == GameState.GameOver)
-            StartCoroutine(PlayRecap());
-        else
-            ClearRecap();
+        _previousMaxRecord = ScoreManager.Instance.HighScore;
     }
 
     private Vector2 GetGridPosition(Vector2 origin, int index)
@@ -46,20 +38,24 @@ public class RecapController : MonoBehaviour
         return origin + new Vector2(col * spacing, -row * spacing);
     }
 
-    private IEnumerator PlayRecap()
+    public IEnumerator PlayRecap()
     {
         int red = ScoreManager.Instance.RedCount;
         int blue = ScoreManager.Instance.BlueCount;
 
+        maxRecordText.SetStartingValue(_previousMaxRecord);
+
         for (int i = 0; i < red; i++)
         {
             SpawnRecapPatient(PatientColor.Red, GetGridPosition(redPileTarget.anchoredPosition, i));
+            IncrementTotalCount();
             yield return new WaitForSeconds(spawnInterval);
         }
 
         for (int i = 0; i < blue; i++)
         {
             SpawnRecapPatient(PatientColor.Blue, GetGridPosition(bluePileTarget.anchoredPosition, i));
+            IncrementTotalCount();
             yield return new WaitForSeconds(spawnInterval);
         }
 
@@ -78,10 +74,19 @@ public class RecapController : MonoBehaviour
         spawnedRecapPatients.Add(recap);
     }
 
+    private void IncrementTotalCount()
+    {
+        totalCountText.Increment();
+        if(spawnedRecapPatients.Count > _previousMaxRecord)
+            maxRecordText.Increment();
+    }
+
     public void ClearRecap()
     {
         foreach (RecapPatient recap in spawnedRecapPatients)
             Destroy(recap.gameObject);
         spawnedRecapPatients.Clear();
+        totalCountText.ResetCount();
+        maxRecordText.ResetCount();
     }
 }

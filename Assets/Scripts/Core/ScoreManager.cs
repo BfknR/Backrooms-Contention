@@ -23,24 +23,7 @@ public class ScoreManager : MonoBehaviour
         Instance = this;
 
         HighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
-    }
-
-    private void OnEnable()
-    {
-        GameStateManager.Instance.OnStateChanged += HandleStateChanged;
-    }
-
-    private void OnDisable()
-    {
-        GameStateManager.Instance.OnStateChanged -= HandleStateChanged;
-    }
-
-    private void HandleStateChanged(GameState newState)
-    {
-        if (newState == GameState.Playing)
-            ResetScore();
-        else if (newState == GameState.GameOver)
-            CheckHighScore();
+        HighScore = 10;
     }
 
     public void Increment(PatientColor color)
@@ -52,14 +35,14 @@ public class ScoreManager : MonoBehaviour
         OnScoreChanged?.Invoke(CurrentScore);
     }
 
-    private void ResetScore()
+    public void ResetScore()
     {
         CurrentScore = 0;
         RedCount = BlueCount = 0;
         OnScoreChanged?.Invoke(CurrentScore);
     }
 
-    private void CheckHighScore()
+    public void CheckHighScore()
     {
         if (CurrentScore > HighScore)
         {

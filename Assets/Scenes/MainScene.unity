@@ -1784,8 +1784,8 @@ MonoBehaviour:
   gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   gameManager: {fileID: 966574243}
   dialogueUI: {fileID: 0}
-  testRedCount: 100
-  testBlueCount: 100
+  testRedCount: 10
+  testBlueCount: 10
 --- !u!114 &461677641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3119,6 +3119,7 @@ GameObject:
   - component: {fileID: 798106521}
   - component: {fileID: 798106523}
   - component: {fileID: 798106522}
+  - component: {fileID: 798106524}
   m_Layer: 5
   m_Name: GameOver_Result_Text
   m_TagString: Untagged
@@ -3245,6 +3246,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798106520}
   m_CullTransparentMesh: 1
+--- !u!114 &798106524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798106520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdce8e3a8b5ed4424b2ebf61034d2e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountingText
+  countText: {fileID: 798106522}
+  wobbleScale: 1.3
+  wobbleDuration: 0.15
 --- !u!1 &801928338
 GameObject:
   m_ObjectHideFlags: 0
@@ -3878,6 +3894,7 @@ MonoBehaviour:
   spawnSeeder: {fileID: 339952872}
   doorActivationController: {fileID: 339952874}
   tutorialController: {fileID: 966574246}
+  recapController: {fileID: 1692301091}
 --- !u!114 &966574244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5217,6 +5234,8 @@ MonoBehaviour:
   spawnPoint: {fileID: 1821183652}
   spawnInterval: 0.05
   flyDuration: 0.4
+  totalCountText: {fileID: 798106524}
+  maxRecordText: {fileID: 2100966378}
 --- !u!1 &1732269504
 GameObject:
   m_ObjectHideFlags: 0
@@ -6537,8 +6556,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
   gameOverPanel: {fileID: 1556918035}
   recapController: {fileID: 1692301091}
-  finalScoreText: {fileID: 798106522}
-  highScoreText: {fileID: 2100966375}
 --- !u!1 &2041189892
 GameObject:
   m_ObjectHideFlags: 0
@@ -6840,6 +6857,7 @@ GameObject:
   - component: {fileID: 2100966377}
   - component: {fileID: 2100966376}
   - component: {fileID: 2100966375}
+  - component: {fileID: 2100966378}
   m_Layer: 5
   m_Name: GameOver_RecordPoints_Text
   m_TagString: Untagged
@@ -6966,6 +6984,21 @@ RectTransform:
   m_AnchoredPosition: {x: 492.6231, y: -45}
   m_SizeDelta: {x: 154.82874, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2100966378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100966374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdce8e3a8b5ed4424b2ebf61034d2e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountingText
+  countText: {fileID: 2100966375}
+  wobbleScale: 1.3
+  wobbleDuration: 0.15
 --- !u!1 &2110379595
 GameObject:
   m_ObjectHideFlags: 0

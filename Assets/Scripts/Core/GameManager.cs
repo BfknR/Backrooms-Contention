@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private SpawnSeeder spawnSeeder;
     [SerializeField] private DoorActivationController doorActivationController;
     [SerializeField] private TutorialController tutorialController;
+    [SerializeField] private RecapController recapController;
 
     private void Start()
     {
@@ -30,16 +31,21 @@ public class GameManager : MonoBehaviour
         switch (newState)
         {
             case GameState.Playing:
+                ScoreManager.Instance.ResetScore();
                 AdMobService.Instance.HideBanner();
                 DifficultyController.Instance.StartTimer();
                 spawnSeeder.StartSeeding();
                 doorActivationController.ResetAndStart();
+                ScoreManager.Instance.ResetScore();
+                recapController.ClearRecap();
                 break;
             case GameState.GameOver:
                 PatientPool.Instance.ReleaseAll();
                 DifficultyController.Instance.StopTimer();
                 AnalyticsService.Instance.LogEvent("game_over", "score", (long)ScoreManager.Instance.CurrentScore);
                 AdMobService.Instance.ShowInterstitial();
+                StartCoroutine(recapController.PlayRecap());
+                ScoreManager.Instance.CheckHighScore();
                 break;
             case GameState.Tutorial:
                 tutorialController.StartTutorial();
