@@ -5,6 +5,12 @@ using UnityEngine.InputSystem.Controls;
 public class DragInputManager : MonoBehaviour
 {
     private Patient _heldPatient;
+    private Camera _mainCamera;
+
+    private void Awake()
+    {
+        _mainCamera = Camera.main;
+    }
 
     private void Update()
     {
@@ -19,18 +25,21 @@ public class DragInputManager : MonoBehaviour
         pointerUp = Mouse.current.leftButton.wasReleasedThisFrame;
         pointerCurrentPos = Mouse.current.position.ReadValue();
         #else
-        if(Touchscreen.current != null && Touchscreen.current.touches.Count > 0)
+        if(Touchscreen.current != null)
         {
-            TouchControl touch = Touchscreen.current.touches[0];
+            TouchControl touch = Touchscreen.current.primaryTouch;
             UnityEngine.InputSystem.TouchPhase phase = touch.phase.ReadValue();
-            pointerDown = phase == UnityEngine.InputSystem.TouchPhase.Began;
-            pointerUp = phase == UnityEngine.InputSystem.TouchPhase.Ended || phase == UnityEngine.InputSystem.TouchPhase.Canceled;
-            pointerCurrentPos = touch.position.ReadValue();
+            if(phase != UnityEngine.InputSystem.TouchPhase.None)
+            {
+                pointerDown = phase == UnityEngine.InputSystem.TouchPhase.Began;
+                pointerUp = phase == UnityEngine.InputSystem.TouchPhase.Ended || phase == UnityEngine.InputSystem.TouchPhase.Canceled;
+                pointerCurrentPos = touch.position.ReadValue();
+            }
         }
         #endif
 
         if(pointerCurrentPos == null) return;
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(pointerCurrentPos.Value);
+        Vector3 worldPos = _mainCamera.ScreenToWorldPoint(pointerCurrentPos.Value);
         worldPos.z = 0f;
 
         if(pointerDown && _heldPatient == null)
@@ -52,6 +61,7 @@ public class DragInputManager : MonoBehaviour
 
     private void TryGrabPatient(Vector3 worldPos)
     {
+        Physics2D.SyncTransforms();
         Collider2D hit = Physics2D.OverlapPoint(worldPos);
         if(hit != null && hit.TryGetComponent(out Patient patient))
         {

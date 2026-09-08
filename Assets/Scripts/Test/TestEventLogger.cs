@@ -22,11 +22,9 @@ public class TestEventLogger : MonoBehaviour
 
     private void HandleStateChanged(GameState newState)
     {
-        Debug.Log($"[Event] GameState changed to {newState}");
     }
 
     private void HandleTimeout()
     {
-        Debug.Log("[Event] PatientTimer fired OnTimeout");
     }
 }

@@ -17,7 +17,6 @@ public class CountingText : MonoBehaviour
 
     public void Increment()
     {
-        Debug.Log($"Incrementing count from {currentValue} to {currentValue + 1} in object {gameObject.name}");
         currentValue++;
         countText.text = currentValue.ToString();
         

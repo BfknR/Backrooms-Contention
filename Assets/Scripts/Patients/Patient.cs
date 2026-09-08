@@ -1,6 +1,5 @@
 using System;
 using Spine.Unity;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(PatientMovement), typeof(PatientTimer))]

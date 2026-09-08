@@ -9,6 +9,10 @@ public class DifficultyController : MonoBehaviour
     private float elapsedTime;
     private bool isRunning;
 
+    private int cachedFrame = -1;
+    private float cachedSpawnInterval;
+    private float cachedSpeed;
+
     private void Awake()
     {
         if(Instance != null & Instance != this)
@@ -37,7 +41,23 @@ public class DifficultyController : MonoBehaviour
     }
 
     public float GetCurrentSpawnInterval()
-        => difficultyCurves.spawnIntervalCurve.Evaluate(elapsedTime);
+    {
+        EnsureCacheUpToDate();
+        return cachedSpawnInterval;
+    }
+
     public float GetCurrentPatientSpeed()
-        => difficultyCurves.speedCurve.Evaluate(elapsedTime);
+    {
+        EnsureCacheUpToDate();
+        return cachedSpeed;
+    }
+
+    private void EnsureCacheUpToDate()
+    {
+        if(cachedFrame == Time.frameCount) return;
+
+        cachedFrame = Time.frameCount;
+        cachedSpawnInterval = difficultyCurves.spawnIntervalCurve.Evaluate(elapsedTime);
+        cachedSpeed = difficultyCurves.speedCurve.Evaluate(elapsedTime);
+    }
 }
