@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,9 +18,19 @@ public class DialogueUI : MonoBehaviour
     [SerializeField] private float bounceHeight = 8f;
     [SerializeField] private float bounceDuration = 0.15f;
 
+    private struct ActiveBounce
+    {
+        public int charIndex;
+        public int materialIndex;
+        public int vertexIndex;
+        public float elapsed;
+        public Vector3 v0, v1, v2, v3;
+    }
+
     private Action onAdvance;
     private Coroutine revealCoroutine;
     private bool isRevealing;
+    private readonly List<ActiveBounce> activeBounces = new List<ActiveBounce>();
 
     private void Awake()
     {
@@ -36,13 +47,15 @@ public class DialogueUI : MonoBehaviour
 
         if(revealCoroutine != null) StopCoroutine(revealCoroutine);
 
-        revealCoroutine = StartCoroutine(RevealText(text));
+        revealCoroutine = StartCoroutine(AnimateText(text));
     }
 
     public void Hide()
     {
         if(revealCoroutine != null) StopCoroutine(revealCoroutine);
-        
+
+        activeBounces.Clear();
+        isRevealing = false;
         dialoguePanel.SetActive(false);
         InputBlocker.SetBlocking(false);
     }
@@ -54,6 +67,8 @@ public class DialogueUI : MonoBehaviour
             if(revealCoroutine != null) StopCoroutine(revealCoroutine);
 
             dialogueText.maxVisibleCharacters = dialogueText.textInfo.characterCount;
+            dialogueText.ForceMeshUpdate();
+            activeBounces.Clear();
             isRevealing = false;
             return;
         }
@@ -61,81 +76,114 @@ public class DialogueUI : MonoBehaviour
         onAdvance?.Invoke();
     }
 
-    private IEnumerator RevealText(string text)
+    private IEnumerator AnimateText(string text)
     {
         isRevealing = true;
+        activeBounces.Clear();
+
         dialogueText.text = text;
         dialogueText.maxVisibleCharacters = 0;
         dialogueText.ForceMeshUpdate();
 
-        TMP_TextInfo textInfo = dialogueText.textInfo;
-        int totalVisibleCharacters = textInfo.characterCount;
-        float delay = 1f / charactersPerSecond;
+        int totalVisibleCharacters = dialogueText.textInfo.characterCount;
+        float secondsPerCharacter = 1f / charactersPerSecond;
+        float revealTimer = 0f;
+        int nextCharIndex = 0;
 
-        for(int i = 0; i < totalVisibleCharacters; i++)
+        while(nextCharIndex < totalVisibleCharacters || activeBounces.Count > 0)
         {
-            dialogueText.maxVisibleCharacters = i + 1;
-            dialogueText.ForceMeshUpdate();
+            float dt = Time.deltaTime;
 
-            TMP_CharacterInfo charInfo = dialogueText.textInfo.characterInfo[i];
-            Vector3[] verts = dialogueText.textInfo.meshInfo[charInfo.materialReferenceIndex].vertices;
-            Vector3[] restBaseline = new Vector3[4];
-            for(int v = 0; v < 4; v++)
-                restBaseline[v] = verts[charInfo.vertexIndex + v];
-
-            if(typeSounds.Length > 0 && i % playSoundEveryNCharacters == 0)
+            if(nextCharIndex < totalVisibleCharacters)
             {
-                AudioClip clip = typeSounds[UnityEngine.Random.Range(0, typeSounds.Length)];
-                typeSfxSource.pitch = 1.5f;
-                typeSfxSource.PlayOneShot(clip);
+                revealTimer += dt;
+                while(revealTimer >= secondsPerCharacter && nextCharIndex < totalVisibleCharacters)
+                {
+                    revealTimer -= secondsPerCharacter;
+                    RevealNextCharacter(nextCharIndex);
+                    nextCharIndex++;
+                }
             }
 
-            StartCoroutine(BounceCharacter(i, restBaseline));
+            UpdateBounces(dt);
 
-            yield return new WaitForSeconds(delay);
+            yield return null;
         }
 
         isRevealing = false;
     }
 
-    private IEnumerator BounceCharacter(int charIndex, Vector3[] restBaseline)
+    private void RevealNextCharacter(int charIndex)
     {
+        dialogueText.maxVisibleCharacters = charIndex + 1;
+        dialogueText.ForceMeshUpdate();
+
+        if(typeSounds.Length > 0 && charIndex % playSoundEveryNCharacters == 0)
+        {
+            AudioClip clip = typeSounds[UnityEngine.Random.Range(0, typeSounds.Length)];
+            typeSfxSource.pitch = 1.5f;
+            typeSfxSource.PlayOneShot(clip);
+        }
+
+        TMP_CharacterInfo charInfo = dialogueText.textInfo.characterInfo[charIndex];
+        if(!charInfo.isVisible) return;
+
+        Vector3[] verts = dialogueText.textInfo.meshInfo[charInfo.materialReferenceIndex].vertices;
+        int vertexIndex = charInfo.vertexIndex;
+
+        activeBounces.Add(new ActiveBounce
+        {
+            charIndex = charIndex,
+            materialIndex = charInfo.materialReferenceIndex,
+            vertexIndex = vertexIndex,
+            elapsed = 0f,
+            v0 = verts[vertexIndex],
+            v1 = verts[vertexIndex + 1],
+            v2 = verts[vertexIndex + 2],
+            v3 = verts[vertexIndex + 3]
+        });
+    }
+
+    private void UpdateBounces(float dt)
+    {
+        if(activeBounces.Count == 0) return;
+
         TMP_TextInfo textInfo = dialogueText.textInfo;
 
-        if(charIndex >= textInfo.characterCount) yield break;
-        TMP_CharacterInfo charInfo = textInfo.characterInfo[charIndex];
-        if(!charInfo.isVisible) yield break;
-
-        int materialIndex = charInfo.materialReferenceIndex;
-        int vertexIndex = charInfo.vertexIndex;
-        
-        float elapsed = 0f;
-
-        while(elapsed < bounceDuration)
+        for(int i = activeBounces.Count - 1; i >= 0; i--)
         {
-            elapsed += Time.deltaTime;
-            float t = elapsed / bounceDuration;
-            float offset = Mathf.Sin(t * Mathf.PI) * bounceHeight;
+            ActiveBounce bounce = activeBounces[i];
 
-            TMP_TextInfo currentInfo = dialogueText.textInfo;
-            if(charIndex >= currentInfo.characterCount) yield break;
+            if(bounce.charIndex >= textInfo.characterCount)
+            {
+                activeBounces.RemoveAt(i);
+                continue;
+            }
 
-            Vector3[] currentVertices = currentInfo.meshInfo[materialIndex].vertices;
-            for(int v = 0; v < 4; v++)
-                currentVertices[vertexIndex + v] = restBaseline[v] + new Vector3(0, offset, 0);
-            
-            dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
-            yield return null;
+            bounce.elapsed += dt;
+            Vector3[] verts = textInfo.meshInfo[bounce.materialIndex].vertices;
+            int vi = bounce.vertexIndex;
+
+            if(bounce.elapsed >= bounceDuration)
+            {
+                verts[vi] = bounce.v0;
+                verts[vi + 1] = bounce.v1;
+                verts[vi + 2] = bounce.v2;
+                verts[vi + 3] = bounce.v3;
+                activeBounces.RemoveAt(i);
+            }
+            else
+            {
+                float t = bounce.elapsed / bounceDuration;
+                Vector3 offset = new Vector3(0f, Mathf.Sin(t * Mathf.PI) * bounceHeight, 0f);
+                verts[vi] = bounce.v0 + offset;
+                verts[vi + 1] = bounce.v1 + offset;
+                verts[vi + 2] = bounce.v2 + offset;
+                verts[vi + 3] = bounce.v3 + offset;
+                activeBounces[i] = bounce;
+            }
         }
 
-        TMP_TextInfo finalInfo = dialogueText.textInfo;
-        if(charIndex < finalInfo.characterCount)
-        {
-            Vector3[] finalVertices = finalInfo.meshInfo[materialIndex].vertices;
-            for(int v = 0; v < 4; v++)
-                finalVertices[vertexIndex + v] = restBaseline[v];
-            
-            dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
-        }
+        dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
     }
 }
