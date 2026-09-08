@@ -201,6 +201,8 @@ MonoBehaviour:
   - walk
   - walk_sick
   grabAnimationName: grab
+  movingLayer: Default
+  grabbedLayer: Grabbed
 --- !u!114 &5320590776690132976
 MonoBehaviour:
   m_ObjectHideFlags: 0

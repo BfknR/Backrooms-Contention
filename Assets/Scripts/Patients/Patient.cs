@@ -9,6 +9,8 @@ public class Patient : MonoBehaviour
     [SerializeField] private SkeletonAnimation spirit;
     [SerializeField] private string[] walkAnimationNames;
     [SerializeField] private string grabAnimationName;
+    [SerializeField] private string movingLayer;
+    [SerializeField] private string grabbedLayer;
 
     public event Action OnCorrectlySorted;
     public PatientColor Color { get; private set; }
@@ -18,15 +20,17 @@ public class Patient : MonoBehaviour
     private PatientDeathAnimation _deathAnimation;
     private SkeletonAnimation _skeletonAnimation;
     private Vector3 _entryTarget;
+    private Collider2D _collider;
+    private MeshRenderer _renderer;
     private bool _isEntering;
     private bool _isFrozen;
-    private Collider2D _collider;
 
     private string _walkingAnimationName;
 
     private void Awake()
     {
         _movement = GetComponent<PatientMovement>();
+        _renderer = GetComponent<MeshRenderer>();
         _timer = GetComponent<PatientTimer>();
         _deathAnimation = GetComponent<PatientDeathAnimation>();
         _collider = GetComponent<Collider2D>();
@@ -41,7 +45,7 @@ public class Patient : MonoBehaviour
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
         _timer.Initialize();
-        
+
         _isEntering = true;
         _isFrozen = false;
     }
@@ -91,6 +95,7 @@ public class Patient : MonoBehaviour
         _movement.Freeze();
         _collider.enabled = false;
         AudioManager.Instance.PlayVoice(grabVoiceClip);
+        _renderer.sortingLayerName = grabbedLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
     } 
     public void Unfreeze()
@@ -98,6 +103,7 @@ public class Patient : MonoBehaviour
         _isFrozen = false;
         _movement.Unfreeze();   
         _collider.enabled = true;
+        _renderer.sortingLayerName = movingLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
     }
 
