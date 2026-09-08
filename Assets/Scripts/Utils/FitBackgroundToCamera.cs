@@ -17,13 +17,9 @@ public class FitBackgroundToCamera : MonoBehaviour
         if (sr == null || cam == null || !cam.orthographic) return;
 
         float worldHeight = cam.orthographicSize * 2f;
-        float worldWidth = worldHeight * cam.aspect;
-
         Vector2 spriteSize = sr.sprite.bounds.size;
-        transform.localScale = new Vector3(
-            worldWidth / spriteSize.x,
-            worldHeight / spriteSize.y,
-            1f
-        );
+
+        float scale = worldHeight / spriteSize.y;
+        transform.localScale = new Vector3(scale, scale, 1f);
     }
 }
