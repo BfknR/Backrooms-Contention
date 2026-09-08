@@ -44,8 +44,9 @@ public class GameManager : MonoBehaviour
                 DifficultyController.Instance.StopTimer();
                 AnalyticsService.Instance.LogEvent("game_over", "score", (long)ScoreManager.Instance.CurrentScore);
                 AdMobService.Instance.ShowInterstitial();
-                StartCoroutine(recapController.PlayRecap());
+                int previousHighScore = ScoreManager.Instance.HighScore;
                 ScoreManager.Instance.CheckHighScore();
+                StartCoroutine(recapController.PlayRecap(previousHighScore));
                 break;
             case GameState.Tutorial:
                 tutorialController.StartTutorial();

@@ -26,11 +26,6 @@ public class RecapController : MonoBehaviour
 
     public event Action OnRecapFinished;
 
-    private void Awake()
-    {
-        _previousMaxRecord = ScoreManager.Instance.HighScore;
-    }
-
     private Vector2 GetGridPosition(Vector2 origin, int index)
     {
         int row = index / maxPerRow;
@@ -38,8 +33,10 @@ public class RecapController : MonoBehaviour
         return origin + new Vector2(col * spacing, -row * spacing);
     }
 
-    public IEnumerator PlayRecap()
+    public IEnumerator PlayRecap(int previousHighScore)
     {
+        _previousMaxRecord = previousHighScore;
+
         int red = ScoreManager.Instance.RedCount;
         int blue = ScoreManager.Instance.BlueCount;
 
