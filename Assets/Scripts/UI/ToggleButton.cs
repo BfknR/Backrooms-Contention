@@ -11,4 +11,6 @@ public class ToggleButton : MonoBehaviour
             overlay.SetActive(!overlay.activeSelf);
         }
     }
+
+    public void SetOverlay(bool active) => overlay.SetActive(active);
 }

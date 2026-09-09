@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
 
 public class PauseController : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private VHSEffectController vhsEffect;
+    [SerializeField] private ToggleButton musicButton;
+    [SerializeField] private ToggleButton soundButton;
+
 
     public void Resume()
     {
@@ -20,5 +24,7 @@ public class PauseController : MonoBehaviour
         pausePanel.SetActive(true);
         InputBlocker.SetBlocking(true);
         vhsEffect.ToggleEffect(true);
+        musicButton.SetOverlay(AudioManager.Instance.IsMusicMuted());
+        soundButton.SetOverlay(AudioManager.Instance.IsSoundMuted());
     }
 }

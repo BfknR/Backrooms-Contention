@@ -722,7 +722,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1540557073}
         m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ToggleSounds
+        m_MethodName: ToggleSound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4933,6 +4933,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseController
   pausePanel: {fileID: 1245511923}
+  vhsEffect: {fileID: 1062937013}
+  musicButton: {fileID: 635780338}
+  soundButton: {fileID: 145994612}
 --- !u!1001 &1509278448
 PrefabInstance:
   m_ObjectHideFlags: 0
