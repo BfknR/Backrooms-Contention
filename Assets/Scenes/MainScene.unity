@@ -4032,6 +4032,8 @@ MonoBehaviour:
     blockScreen: 1
   tutorialSpawnPoint: {fileID: 213277966}
   gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
+  redPlatform: {fileID: 1822630156}
+  bluePlatform: {fileID: 2041189892}
 --- !u!1 &1037555846
 GameObject:
   m_ObjectHideFlags: 0
@@ -6071,7 +6073,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 79a317c7032b34b63b31fff8f598cfd9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7ae1418d33b0546d29d81b24bb47575c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
