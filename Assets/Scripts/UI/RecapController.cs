@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RecapController : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class RecapController : MonoBehaviour
 
     [SerializeField] private RectTransform redPileTarget;
     [SerializeField] private RectTransform bluePileTarget;
+    [SerializeField] private CountingText totalCountText;
+    [SerializeField] private CountingText maxRecordText;
+    [SerializeField] private Button[] menuButtons;
     [SerializeField] private float spacing = 100f; 
     [SerializeField] private int maxPerRow = 8;
 
@@ -19,8 +23,6 @@ public class RecapController : MonoBehaviour
     [SerializeField] private float spawnInterval = 0.05f;
     [SerializeField] private float flyDuration = 0.4f;
 
-    [SerializeField] private CountingText totalCountText;
-    [SerializeField] private CountingText maxRecordText;
 
     private int _previousMaxRecord;
 
@@ -35,6 +37,7 @@ public class RecapController : MonoBehaviour
 
     public IEnumerator PlayRecap(int previousHighScore)
     {
+        ToggleButtons(false);
         _previousMaxRecord = previousHighScore;
 
         int red = ScoreManager.Instance.RedCount;
@@ -57,6 +60,7 @@ public class RecapController : MonoBehaviour
         }
 
         yield return new WaitForSeconds(flyDuration);
+        ToggleButtons(true);
         OnRecapFinished?.Invoke();
     }
 
@@ -85,5 +89,10 @@ public class RecapController : MonoBehaviour
         spawnedRecapPatients.Clear();
         totalCountText.ResetCount();
         maxRecordText.ResetCount();
+    }
+
+    private void ToggleButtons(bool active)
+    {
+        foreach(Button button in menuButtons) button.enabled = active;
     }
 }
