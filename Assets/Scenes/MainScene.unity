@@ -4812,9 +4812,9 @@ Transform:
   - {fileID: 339952873}
   - {fileID: 533342858}
   - {fileID: 1504298072}
+  - {fileID: 1692301090}
   - {fileID: 519420032}
   - {fileID: 1607440586}
-  - {fileID: 1692301090}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1364800146
@@ -5294,13 +5294,16 @@ MonoBehaviour:
   recapContainer: {fileID: 1943940764}
   redPileTarget: {fileID: 1635792028}
   bluePileTarget: {fileID: 1896767596}
+  totalCountText: {fileID: 798106524}
+  maxRecordText: {fileID: 2100966378}
+  menuButtons:
+  - {fileID: 2096992023}
+  - {fileID: 280952244}
   spacing: 150
   maxPerRow: 5
   spawnPoint: {fileID: 1821183652}
   spawnInterval: 0.05
   flyDuration: 0.4
-  totalCountText: {fileID: 798106524}
-  maxRecordText: {fileID: 2100966378}
 --- !u!1 &1732269504
 GameObject:
   m_ObjectHideFlags: 0

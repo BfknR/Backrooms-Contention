@@ -16,6 +16,8 @@ public class VHSEffectController : MonoBehaviour
         GameStateManager.Instance.OnStateChanged -= HandleStateChanged;
     }
 
+    public void ToggleEffect(bool active) => vhsVolume.weight = active ? 1f : 0f;
+
     private void HandleStateChanged(GameState newState)
     {
         vhsVolume.weight = newState == GameState.MainMenu ? 1f : 0f;
