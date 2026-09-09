@@ -1594,6 +1594,12 @@ MonoBehaviour:
   - time: 0
     color: 0
     useTopDoor: 1
+  - time: 2
+    color: 0
+    useTopDoor: 1
+  - time: 4
+    color: 0
+    useTopDoor: 0
 --- !u!4 &339952873
 Transform:
   m_ObjectHideFlags: 0

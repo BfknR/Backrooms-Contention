@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     {
         ConsentManager.Instance.RequestConsent();
 
+        Application.targetFrameRate = 60;
+
         loadingScreenController.OnLoadingComplete += OnLoadingFinished;
         loadingScreenController.StartLoading();
     }
