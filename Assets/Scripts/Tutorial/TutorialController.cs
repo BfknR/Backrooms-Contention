@@ -19,6 +19,8 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private List<TutorialStep> steps;
     [SerializeField] private DoorSpawner tutorialSpawnPoint;
     [SerializeField] private GameConfig gameConfig;
+    [SerializeField] private GameObject redPlatform;
+    [SerializeField] private GameObject bluePlatform;
 
     private Patient currentTutorialPatient;
     private bool waitingForAdvance;
@@ -34,6 +36,8 @@ public class TutorialController : MonoBehaviour
 
     public void StartTutorial()
     {
+        redPlatform.SetActive(false);
+        bluePlatform.SetActive(false);
         StartCoroutine(RunTutorial());
     }
 
@@ -48,9 +52,13 @@ public class TutorialController : MonoBehaviour
                     break;
                 case TutorialStep.StepType.SpawnBlue:
                     SpawnTutorialPatient(PatientColor.Blue);
+                    redPlatform.SetActive(false);
+                    bluePlatform.SetActive(true);
                     break;
                 case TutorialStep.StepType.SpawnRed:
                     SpawnTutorialPatient(PatientColor.Red);
+                    redPlatform.SetActive(true);
+                    bluePlatform.SetActive(false);
                     break;
                 case TutorialStep.StepType.WaitForSort:
                     dialogueUI.Hide();
@@ -59,6 +67,8 @@ public class TutorialController : MonoBehaviour
             }
         }
 
+        redPlatform.SetActive(true);
+        bluePlatform.SetActive(true);
         PlayerPrefs.SetInt(TutorialCompletedKey, 1);
         GameStateManager.Instance.SetState(GameState.Playing);
         dialogueUI.Hide();
@@ -80,6 +90,7 @@ public class TutorialController : MonoBehaviour
         UnityEngine.Random.Range(bounds.yMin, bounds.yMax), 0f);
 
         currentTutorialPatient = PatientPool.Instance.Get(color, tutorialSpawnPoint.transform.position, entryTarget);
+        currentTutorialPatient.StopTimer();
     }
     private IEnumerator WaitForCorrectSort()
     {

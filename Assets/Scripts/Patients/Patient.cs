@@ -97,7 +97,12 @@ public class Patient : MonoBehaviour
         AudioManager.Instance.PlayVoice(grabVoiceClip);
         _renderer.sortingLayerName = grabbedLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
-    } 
+    }
+
+    public void StopTimer()
+    {
+        _timer.Toggle(false);
+    }
     public void Unfreeze()
     {
         _isFrozen = false;

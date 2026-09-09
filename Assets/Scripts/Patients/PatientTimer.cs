@@ -18,6 +18,8 @@ public class PatientTimer : MonoBehaviour
         enabled = true;
     }
 
+    public void Toggle(bool isRunning) => _isRunning = isRunning;
+
     private void Update()
     {
         if(!_isRunning) return;
