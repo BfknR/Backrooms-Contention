@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -6,16 +7,26 @@ public class GameManager : MonoBehaviour
     [SerializeField] private DoorActivationController doorActivationController;
     [SerializeField] private TutorialController tutorialController;
     [SerializeField] private RecapController recapController;
+    [SerializeField] private LoadingScreenController loadingScreenController;
 
     private void Start()
     {
         ConsentManager.Instance.RequestConsent();
 
+        loadingScreenController.OnLoadingComplete += OnLoadingFinished;
+        loadingScreenController.StartLoading();
+    }
+
+    private void OnLoadingFinished()
+    {
+        loadingScreenController.OnLoadingComplete -= OnLoadingFinished;
+
         if(!TutorialController.IsTutorialCompleted)
             GameStateManager.Instance.SetState(GameState.Tutorial);
         else
-            AdMobService.Instance.ShowBanner();
+            GameStateManager.Instance.SetState(GameState.MainMenu);
     }
+
     private void OnEnable()
     {
         GameStateManager.Instance.OnStateChanged += HandleGameStateChanged;
@@ -36,7 +47,6 @@ public class GameManager : MonoBehaviour
                 DifficultyController.Instance.StartTimer();
                 spawnSeeder.StartSeeding();
                 doorActivationController.ResetAndStart();
-                ScoreManager.Instance.ResetScore();
                 recapController.ClearRecap();
                 break;
             case GameState.GameOver:
