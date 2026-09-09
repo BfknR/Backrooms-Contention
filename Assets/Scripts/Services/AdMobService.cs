@@ -75,6 +75,8 @@ public class AdMobService : MonoBehaviour, IAdsService
 
     public void ShowInterstitial()
     {
+        if(RemoveAdsPurchaseHandler.AreAdsRemoved) return;
+
         lossCount++;
 
         if(lossCount < showAdEveryNLosses)
@@ -94,6 +96,7 @@ public class AdMobService : MonoBehaviour, IAdsService
     }
     public void ShowBanner()
     {
+        if(RemoveAdsPurchaseHandler.AreAdsRemoved) return;
         if(!ConsentManager.Instance.CanRequestAds()) return;
 
         if(bannerView == null)
