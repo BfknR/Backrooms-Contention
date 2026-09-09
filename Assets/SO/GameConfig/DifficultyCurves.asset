@@ -18,17 +18,35 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 3
-      inSlope: -0.033333335
-      outSlope: -0.033333335
+      inSlope: -0.078947365
+      outSlope: -0.078947365
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 60
-      value: 1
-      inSlope: -0.033333335
-      outSlope: -0.033333335
+      time: 19
+      value: 1.5
+      inSlope: -0.078947365
+      outSlope: 0.95914704
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 20.042593
+      value: 2.5
+      inSlope: 0.95914704
+      outSlope: -0.024984755
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 60.067
+      value: 1.5
+      inSlope: -0.024984755
+      outSlope: -0.024984755
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -60,4 +78,4 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  secondDoorActivationTime: 30
+  secondDoorActivationTime: 20
