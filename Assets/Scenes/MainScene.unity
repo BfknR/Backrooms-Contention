@@ -1625,6 +1625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorActivationController
   secondDoor: {fileID: 178619586}
+  spawnSeeder: {fileID: 339952872}
 --- !u!1 &344545394
 GameObject:
   m_ObjectHideFlags: 0

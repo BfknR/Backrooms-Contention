@@ -11,6 +11,7 @@ public class DoorSpawner : MonoBehaviour
 
     private bool _isActive;
     public void SetActive(bool active) => _isActive = active;
+    public void ResetSpawnTimer() => _timeSinceLastSpawn = 0f;
 
     private void Update()
     {

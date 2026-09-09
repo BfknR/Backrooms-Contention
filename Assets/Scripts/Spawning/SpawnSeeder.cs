@@ -20,6 +20,7 @@ public class SpawnSeeder : MonoBehaviour
     private float _elapsedTime;
     private int _nextSeedIndex;
     private bool _isSeeding;
+    public bool IsSeeding => _isSeeding;
 
     public void StartSeeding()
     {
