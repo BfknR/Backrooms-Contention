@@ -6,6 +6,7 @@ public class DragInputManager : MonoBehaviour
 {
     private Patient _heldPatient;
     private Camera _mainCamera;
+    private int? _activeTouchId;
 
     private void Awake()
     {
@@ -29,11 +30,23 @@ public class DragInputManager : MonoBehaviour
         {
             TouchControl touch = Touchscreen.current.primaryTouch;
             UnityEngine.InputSystem.TouchPhase phase = touch.phase.ReadValue();
+
             if(phase != UnityEngine.InputSystem.TouchPhase.None)
             {
-                pointerDown = phase == UnityEngine.InputSystem.TouchPhase.Began;
-                pointerUp = phase == UnityEngine.InputSystem.TouchPhase.Ended || phase == UnityEngine.InputSystem.TouchPhase.Canceled;
+                int touchId = touch.touchId.ReadValue();
+                bool isEndPhase = phase == UnityEngine.InputSystem.TouchPhase.Ended || phase == UnityEngine.InputSystem.TouchPhase.Canceled;
+
+                pointerDown = _activeTouchId != touchId;
+                pointerUp = isEndPhase && _activeTouchId != null;
                 pointerCurrentPos = touch.position.ReadValue();
+
+                _activeTouchId = isEndPhase ? (int?)null : touchId;
+            }
+            else if(_activeTouchId != null)
+            {
+                pointerUp = true;
+                pointerCurrentPos = touch.position.ReadValue();
+                _activeTouchId = null;
             }
         }
         #endif
@@ -46,16 +59,14 @@ public class DragInputManager : MonoBehaviour
         {
             TryGrabPatient(worldPos);
         }
+
+        if(pointerUp && _heldPatient != null)
+        {
+            ReleasePatient(worldPos);
+        }
         else if(_heldPatient != null)
         {
-            if (pointerUp)
-            {
-                ReleasePatient(worldPos);
-            }
-            else
-            {
-                _heldPatient.transform.position = worldPos;
-            }
+            _heldPatient.transform.position = worldPos;
         }
     }
 
