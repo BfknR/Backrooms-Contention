@@ -87,6 +87,7 @@ public class TutorialController : MonoBehaviour
         currentTutorialPatient.OnCorrectlySorted += () => sorted = true;
 
         yield return new WaitUntil(() => sorted);
+        currentTutorialPatient.ExitAndDespawn();
         currentTutorialPatient = null;
     }
 }

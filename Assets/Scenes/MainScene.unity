@@ -956,8 +956,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48bddaa185b94e799e02d400be2db33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorSpawner
-  doorPosition: 1
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
 --- !u!4 &178619587
 Transform:
   m_ObjectHideFlags: 0
@@ -1074,8 +1072,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48bddaa185b94e799e02d400be2db33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorSpawner
-  doorPosition: 0
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
 --- !u!4 &213277967
 Transform:
   m_ObjectHideFlags: 0
@@ -1589,7 +1585,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnSeeder
   topDoor: {fileID: 213277966}
   bottomDoor: {fileID: 178619586}
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   seedSpawns:
   - time: 0
     color: 0
@@ -4457,6 +4452,9 @@ MonoBehaviour:
   tutorialController: {fileID: 966574246}
   recapController: {fileID: 1692301091}
   loadingScreenController: {fileID: 639685367}
+  platforms: []
+  debugForceTutorial: 0
+  debugSkipLoadingScreen: 1
 --- !u!114 &966574244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4530,7 +4528,6 @@ MonoBehaviour:
     text: Okey you've got this. See you on the next level!
     blockScreen: 1
   tutorialSpawnPoint: {fileID: 213277966}
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   redPlatform: {fileID: 1822630156}
   bluePlatform: {fileID: 2041189892}
 --- !u!1 &1037555846

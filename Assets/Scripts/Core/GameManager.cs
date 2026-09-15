@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -10,22 +9,56 @@ public class GameManager : MonoBehaviour
     [SerializeField] private LoadingScreenController loadingScreenController;
     [SerializeField] private PlatformZone[] platforms;
 
+#if UNITY_EDITOR
+    [Header("DEBUG - Editor Only")]
+    [SerializeField] private bool debugForceTutorial;
+    [SerializeField] private bool debugSkipLoadingScreen;
+
+    public bool DebugForceTutorial => debugForceTutorial;
+    public bool DebugSkipLoadingScreen => debugSkipLoadingScreen;
+#endif
+
     private void Start()
     {
         ConsentManager.Instance.RequestConsent();
 
         Application.targetFrameRate = 60;
+        Camera.main.transparencySortMode = TransparencySortMode.Orthographic;
+
+#if UNITY_EDITOR
+        if (debugSkipLoadingScreen)
+        {
+            loadingScreenController.gameObject.SetActive(false);
+            DecideInitialState();
+            return;
+        }
+#endif
 
         loadingScreenController.OnLoadingComplete += OnLoadingFinished;
         loadingScreenController.StartLoading();
 
-        Camera.main.transparencySortMode = TransparencySortMode.Orthographic;
     }
 
     private void OnLoadingFinished()
     {
         loadingScreenController.OnLoadingComplete -= OnLoadingFinished;
+        DecideInitialState();
 
+        if(!TutorialController.IsTutorialCompleted)
+            GameStateManager.Instance.SetState(GameState.Tutorial);
+        else
+            GameStateManager.Instance.SetState(GameState.MainMenu);
+    }
+
+    private void DecideInitialState()
+    {
+#if UNITY_EDITOR
+        if (debugForceTutorial)
+        {
+            GameStateManager.Instance.SetState(GameState.Tutorial);
+            return;
+        }
+#endif
         if(!TutorialController.IsTutorialCompleted)
             GameStateManager.Instance.SetState(GameState.Tutorial);
         else

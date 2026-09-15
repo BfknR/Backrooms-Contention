@@ -97,17 +97,13 @@ public class Patient : MonoBehaviour
         spirit.gameObject.SetActive(false);
     }
 
-    public void NotifyCorrectlySorted()
-    {
-        OnCorrectlySorted?.Invoke();
-    }
-
     public void Dock(Rect bounds)
     {
         _movement.SetBounds(bounds);
         Unfreeze();
         StopTimer();
         _collider.enabled = false;
+        OnCorrectlySorted?.Invoke();
     }
 
     public void ExitAndDespawn()
