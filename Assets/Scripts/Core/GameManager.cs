@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TutorialController tutorialController;
     [SerializeField] private RecapController recapController;
     [SerializeField] private LoadingScreenController loadingScreenController;
+    [SerializeField] private PlatformZone[] platforms;
 
     private void Start()
     {
@@ -17,6 +18,8 @@ public class GameManager : MonoBehaviour
 
         loadingScreenController.OnLoadingComplete += OnLoadingFinished;
         loadingScreenController.StartLoading();
+
+        Camera.main.transparencySortMode = TransparencySortMode.Orthographic;
     }
 
     private void OnLoadingFinished()
@@ -53,6 +56,7 @@ public class GameManager : MonoBehaviour
                 break;
             case GameState.GameOver:
                 PatientPool.Instance.ReleaseAll();
+                foreach(PlatformZone platform in platforms) platform.Reset();
                 DifficultyController.Instance.StopTimer();
                 AnalyticsService.Instance.LogEvent("game_over", "score", (long)ScoreManager.Instance.CurrentScore);
                 AdMobService.Instance.ShowInterstitial();

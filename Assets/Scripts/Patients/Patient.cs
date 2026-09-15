@@ -2,11 +2,12 @@ using System;
 using Spine.Unity;
 using UnityEngine;
 
-[RequireComponent(typeof(PatientMovement), typeof(PatientTimer))]
+[RequireComponent(typeof(ErrandMovement), typeof(PatientTimer))]
 public class Patient : MonoBehaviour
 {
     [SerializeField] private AudioClip grabVoiceClip;
     [SerializeField] private SkeletonAnimation spirit;
+    [SerializeField] private GameConfig config;
     [SerializeField] private string[] walkAnimationNames;
     [SerializeField] private string grabAnimationName;
     [SerializeField] private string movingLayer;
@@ -15,21 +16,18 @@ public class Patient : MonoBehaviour
     public event Action OnCorrectlySorted;
     public PatientColor Color { get; private set; }
 
-    private PatientMovement _movement;
+    private ErrandMovement _movement;
     private PatientTimer _timer;
     private PatientDeathAnimation _deathAnimation;
     private SkeletonAnimation _skeletonAnimation;
-    private Vector3 _entryTarget;
     private Collider2D _collider;
     private MeshRenderer _renderer;
-    private bool _isEntering;
-    private bool _isFrozen;
 
     private string _walkingAnimationName;
 
     private void Awake()
     {
-        _movement = GetComponent<PatientMovement>();
+        _movement = GetComponent<ErrandMovement>();
         _renderer = GetComponent<MeshRenderer>();
         _timer = GetComponent<PatientTimer>();
         _deathAnimation = GetComponent<PatientDeathAnimation>();
@@ -37,32 +35,14 @@ public class Patient : MonoBehaviour
         _skeletonAnimation = GetComponent<SkeletonAnimation>();
     }
 
-    public void Initialize(PatientColor color, Vector3 entryTarget)
+    public void Initialize(PatientColor color)
     {
         Color = color;
-        _entryTarget = entryTarget;
+        _movement.Initialize(ScreenBounds.GetCenterZone(config));
         SetColor(color);
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
-        _timer.Initialize();
-
-        _isEntering = true;
-        _isFrozen = false;
-    }
-
-    private void Update()
-    {
-        if(!_isEntering || _isFrozen) return;
-
-        float entrySpeed = DifficultyController.Instance.GetCurrentPatientSpeed();
-        transform.position = Vector3.MoveTowards(transform.position, _entryTarget, entrySpeed * Time.deltaTime);
-
-        if(transform.position == _entryTarget)
-        {
-            _isEntering = false;
-            _movement.Initialize();
-            _timer.Initialize();
-        }
+        //_timer.Initialize();
     }
 
     private void OnEnable()
@@ -91,7 +71,6 @@ public class Patient : MonoBehaviour
     }
 
     public void Freeze(){
-        _isFrozen = true;
         _movement.Freeze();
         _collider.enabled = false;
         AudioManager.Instance.PlayVoice(grabVoiceClip);
@@ -105,7 +84,6 @@ public class Patient : MonoBehaviour
     }
     public void Unfreeze()
     {
-        _isFrozen = false;
         _movement.Unfreeze();   
         _collider.enabled = true;
         _renderer.sortingLayerName = movingLayer;
@@ -124,4 +102,25 @@ public class Patient : MonoBehaviour
         OnCorrectlySorted?.Invoke();
     }
 
+    public void Dock(Rect bounds)
+    {
+        _movement.SetBounds(bounds);
+        Unfreeze();
+        StopTimer();
+        _collider.enabled = false;
+    }
+
+    public void ExitAndDespawn()
+    {
+        Vector3 exitPoint = ScreenBounds.GetNearestHorizontalScreenExitPoint(transform.position);
+        _skeletonAnimation.skeleton.SetSkin("01_normal");
+        _movement.OnEntryComplete += HandleExitComplete;
+        _movement.MoveToPoint(exitPoint);
+    }
+
+    private void HandleExitComplete()
+    {
+        _movement.OnEntryComplete -= HandleExitComplete;
+        PatientPool.Instance.Release(this);
+    }
 }

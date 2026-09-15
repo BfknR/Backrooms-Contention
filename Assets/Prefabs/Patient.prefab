@@ -125,7 +125,7 @@ MonoBehaviour:
   clearStateOnDisable: 0
   tintBlack: 0
   singleSubmesh: 0
-  fixDrawOrder: 0
+  fixDrawOrder: 1
   addNormals: 0
   calculateTangents: 0
   maskInteraction: 0
@@ -197,6 +197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Patient
   grabVoiceClip: {fileID: 8300000, guid: ec40659dc70764b69a8d3ecda7c6b3d3, type: 3}
   spirit: {fileID: 6500343072178092946}
+  config: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   walkAnimationNames:
   - walk
   - walk_sick
@@ -231,7 +232,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae2e762a3ec79483a993cfc13b1713bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientTimer
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
 --- !u!114 &6750273004503988962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +245,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientMovement
   noiseFrequency: 0.3
-  gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
+  entrySpeed: 1.5
+  speed: 1
 --- !u!114 &2224862003417268901
 MonoBehaviour:
   m_ObjectHideFlags: 0

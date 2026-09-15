@@ -58,6 +58,6 @@ public class DifficultyController : MonoBehaviour
 
         cachedFrame = Time.frameCount;
         cachedSpawnInterval = difficultyCurves.spawnIntervalCurve.Evaluate(elapsedTime);
-        cachedSpeed = difficultyCurves.speedCurve.Evaluate(elapsedTime);
+        cachedSpeed = difficultyCurves.patientSpeed;
     }
 }

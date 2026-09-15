@@ -50,6 +50,6 @@ public class TestScript : MonoBehaviour
             Random.Range(bounds.yMin, bounds.yMax),
             0f
         );
-        Patient patient = PatientPool.Instance.Get(color, spawnPos, entryTarget);
+        Patient patient = PatientPool.Instance.Get(color, spawnPos);
     }
 }

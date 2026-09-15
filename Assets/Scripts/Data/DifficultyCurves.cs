@@ -4,7 +4,7 @@ using UnityEngine;
 public class DifficultyCurves : ScriptableObject
 {
     public AnimationCurve spawnIntervalCurve;
-    public AnimationCurve speedCurve;
+    public float patientSpeed;
 
     public float secondDoorActivationTime;
 }

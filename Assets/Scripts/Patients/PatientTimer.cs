@@ -3,16 +3,16 @@ using UnityEngine;
 
 public class PatientTimer : MonoBehaviour
 {
-    [SerializeField] private GameConfig gameConfig;
-
     private float elapsedTime;
     private bool _isRunning = false;
+    private float _baseTimeoutSeconds;
     public event Action OnTimeout;
-    public float ElapsedPercent => elapsedTime / gameConfig.baseTimeoutSeconds;
+    public float ElapsedPercent => elapsedTime / _baseTimeoutSeconds;
 
 
-    public void Initialize()
+    public void Initialize(float baseTimeoutSeconds)
     {
+        _baseTimeoutSeconds = baseTimeoutSeconds;
         elapsedTime = 0f;
         _isRunning = true;
         enabled = true;
@@ -26,7 +26,7 @@ public class PatientTimer : MonoBehaviour
 
         elapsedTime += Time.deltaTime;
 
-        if (elapsedTime >= gameConfig.baseTimeoutSeconds)
+        if (elapsedTime >= _baseTimeoutSeconds)
         {
             OnTimeout?.Invoke();
             enabled = false;

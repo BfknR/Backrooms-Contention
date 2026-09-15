@@ -30,7 +30,7 @@ public class PatientPool : MonoBehaviour
         }
     }
 
-    public Patient Get(PatientColor color, Vector3 position, Vector3 entryTargetPosition)
+    public Patient Get(PatientColor color, Vector3 position)
     {
         Patient patient = pool.Count > 0
             ? pool.Dequeue()
@@ -38,7 +38,7 @@ public class PatientPool : MonoBehaviour
 
         patient.transform.position = position;
         patient.gameObject.SetActive(true);
-        patient.Initialize(color, entryTargetPosition);
+        patient.Initialize(color);
 
         _activePatients.Add(patient);
 

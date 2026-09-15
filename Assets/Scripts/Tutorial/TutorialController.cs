@@ -18,7 +18,6 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private DialogueUI dialogueUI;
     [SerializeField] private List<TutorialStep> steps;
     [SerializeField] private DoorSpawner tutorialSpawnPoint;
-    [SerializeField] private GameConfig gameConfig;
     [SerializeField] private GameObject redPlatform;
     [SerializeField] private GameObject bluePlatform;
 
@@ -27,12 +26,6 @@ public class TutorialController : MonoBehaviour
 
     private const string TutorialCompletedKey = "TutorialCompleted";
     public static bool IsTutorialCompleted => PlayerPrefs.GetInt(TutorialCompletedKey, 0) == 1;
-
-
-    private void Start()
-    {
-        //StartCoroutine(RunTutorial());
-    }
 
     public void StartTutorial()
     {
@@ -84,12 +77,7 @@ public class TutorialController : MonoBehaviour
 
     private void SpawnTutorialPatient(PatientColor color)
     {
-        Rect bounds = ScreenBounds.GetCenterZone(gameConfig);
-        Vector3 entryTarget = new Vector3(
-        UnityEngine.Random.Range(bounds.xMin, bounds.xMax),
-        UnityEngine.Random.Range(bounds.yMin, bounds.yMax), 0f);
-
-        currentTutorialPatient = PatientPool.Instance.Get(color, tutorialSpawnPoint.transform.position, entryTarget);
+        currentTutorialPatient = PatientPool.Instance.Get(color, tutorialSpawnPoint.transform.position);
         currentTutorialPatient.StopTimer();
     }
     private IEnumerator WaitForCorrectSort()
