@@ -42,7 +42,7 @@ public class Patient : MonoBehaviour
         SetColor(color);
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
-        //_timer.Initialize();
+        _timer.Initialize(config.baseTimeoutSeconds);
     }
 
     private void OnEnable()

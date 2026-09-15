@@ -245,8 +245,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientMovement
   noiseFrequency: 0.3
-  entrySpeed: 1.5
   speed: 1
+  entrySpeed: 1.5
+  entryCompletionPercent: 0.5
+  collisionOffset: {x: 0.7, y: 0.7}
 --- !u!114 &2224862003417268901
 MonoBehaviour:
   m_ObjectHideFlags: 0
