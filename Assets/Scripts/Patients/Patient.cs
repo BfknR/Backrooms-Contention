@@ -22,6 +22,8 @@ public class Patient : MonoBehaviour
     private SkeletonAnimation _skeletonAnimation;
     private Collider2D _collider;
     private MeshRenderer _renderer;
+    private PendulumSwing _pendulumSwing;
+    private GroundShadow _groundShadow;
 
     private string _walkingAnimationName;
 
@@ -33,6 +35,8 @@ public class Patient : MonoBehaviour
         _deathAnimation = GetComponent<PatientDeathAnimation>();
         _collider = GetComponent<Collider2D>();
         _skeletonAnimation = GetComponent<SkeletonAnimation>();
+        _pendulumSwing = GetComponent<PendulumSwing>();
+        _groundShadow = GetComponent<GroundShadow>();
     }
 
     public void Initialize(PatientColor color)
@@ -42,7 +46,7 @@ public class Patient : MonoBehaviour
         SetColor(color);
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
-        _timer.Initialize(config.baseTimeoutSeconds);
+        //_timer.Initialize(config.baseTimeoutSeconds);
     }
 
     private void OnEnable()
@@ -76,25 +80,34 @@ public class Patient : MonoBehaviour
         AudioManager.Instance.PlayVoice(grabVoiceClip);
         _renderer.sortingLayerName = grabbedLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
-    }
-
-    public void StopTimer()
-    {
-        _timer.Toggle(false);
+        _groundShadow.Show(transform.position);
     }
     public void Unfreeze()
     {
+        _pendulumSwing.StopImmediately();
         _movement.Unfreeze();   
         _collider.enabled = true;
         _renderer.sortingLayerName = movingLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
+        _groundShadow.UpdatePosition(_pendulumSwing.LastKnownBasePosition);
+        _groundShadow.Hide();
     }
-
+    public void StopTimer()
+    {
+        _timer.Toggle(false);
+    }
     public void SetColor(PatientColor color)
     {
         _skeletonAnimation.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
         spirit.skeleton.SetSkin(color == PatientColor.Blue ? "02.blue" : "01.red");
         spirit.gameObject.SetActive(false);
+    }
+
+    public void UpdateDragPosition(Vector3 worldPosition)
+    {
+        _pendulumSwing.SetBasePosition(worldPosition);
+        _pendulumSwing.UpdateSwing(worldPosition);
+        _groundShadow.UpdatePosition(transform.position);
     }
 
     public void Dock(Rect bounds)

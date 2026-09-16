@@ -66,7 +66,7 @@ public class DragInputManager : MonoBehaviour
         }
         else if(_heldPatient != null)
         {
-            _heldPatient.transform.position = worldPos;
+            _heldPatient.UpdateDragPosition(worldPos);
         }
     }
 
