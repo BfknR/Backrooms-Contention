@@ -46,7 +46,7 @@ public class Patient : MonoBehaviour
         SetColor(color);
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
-        //_timer.Initialize(config.baseTimeoutSeconds);
+        _timer.Initialize(config.baseTimeoutSeconds);
     }
 
     private void OnEnable()
@@ -81,6 +81,7 @@ public class Patient : MonoBehaviour
         _renderer.sortingLayerName = grabbedLayer;
         _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
         _groundShadow.Show(transform.position);
+        _timer.Toggle(false);
     }
     public void Unfreeze()
     {
@@ -91,6 +92,7 @@ public class Patient : MonoBehaviour
         _skeletonAnimation.AnimationState.SetAnimation(0, _walkingAnimationName, true);
         _groundShadow.UpdatePosition(_pendulumSwing.LastKnownBasePosition);
         _groundShadow.Hide();
+        _timer.Toggle(true);
     }
     public void StopTimer()
     {
