@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class RecapController : MonoBehaviour
 {
-    private readonly List<RecapPatient> spawnedRecapPatients = new List<RecapPatient>();
+    private readonly List<RecapPatient> redPile = new List<RecapPatient>();
+    private readonly List<RecapPatient> bluePile = new List<RecapPatient>();
     [SerializeField] private RecapPatient recapPatientPrefab;
     [SerializeField] private RectTransform recapContainer;
 
@@ -17,7 +19,10 @@ public class RecapController : MonoBehaviour
     [SerializeField] private CountingText maxRecordText;
     [SerializeField] private Button[] menuButtons;
     [SerializeField] private float spacing = 100f; 
-    [SerializeField] private int maxPerRow = 8;
+    [FormerlySerializedAs("maxPerRow")]
+    [SerializeField] private int columns = 5;
+    [SerializeField] private int rows = 5;
+    [SerializeField] private RecapClearEffect clearEffect;
 
     [SerializeField] private RectTransform spawnPoint;
     [SerializeField] private float spawnInterval = 0.05f;
@@ -25,13 +30,27 @@ public class RecapController : MonoBehaviour
 
 
     private int _previousMaxRecord;
+    private int _totalSpawned;
 
     public event Action OnRecapFinished;
 
+    // Falls back to a component on this object, then to the shrink effect, so it works without scene wiring.
+    private RecapClearEffect ClearEffect
+    {
+        get
+        {
+            if (clearEffect == null)
+                clearEffect = GetComponent<RecapClearEffect>();
+            if (clearEffect == null)
+                clearEffect = gameObject.AddComponent<ShrinkRecapClearEffect>();
+            return clearEffect;
+        }
+    }
+
     private Vector2 GetGridPosition(Vector2 origin, int index)
     {
-        int row = index / maxPerRow;
-        int col = index % maxPerRow;
+        int row = index / columns;
+        int col = index % columns;
         return origin + new Vector2(col * spacing, -row * spacing);
     }
 
@@ -45,26 +64,41 @@ public class RecapController : MonoBehaviour
 
         maxRecordText.SetStartingValue(_previousMaxRecord);
 
-        for (int i = 0; i < red; i++)
-        {
-            SpawnRecapPatient(PatientColor.Red, GetGridPosition(redPileTarget.anchoredPosition, i));
-            IncrementTotalCount();
-            yield return new WaitForSeconds(spawnInterval);
-        }
-
-        for (int i = 0; i < blue; i++)
-        {
-            SpawnRecapPatient(PatientColor.Blue, GetGridPosition(bluePileTarget.anchoredPosition, i));
-            IncrementTotalCount();
-            yield return new WaitForSeconds(spawnInterval);
-        }
+        yield return SpawnPile(PatientColor.Red, red, redPile, redPileTarget);
+        yield return SpawnPile(PatientColor.Blue, blue, bluePile, bluePileTarget);
 
         yield return new WaitForSeconds(flyDuration);
         ToggleButtons(true);
         OnRecapFinished?.Invoke();
     }
 
-    private void SpawnRecapPatient(PatientColor color, Vector2 targetAnchoredPos)
+    private IEnumerator SpawnPile(PatientColor color, int count, List<RecapPatient> pile, RectTransform target)
+    {
+        int capacity = columns * rows;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (pile.Count >= capacity)
+                yield return ClearPile(pile);
+
+            SpawnRecapPatient(color, GetGridPosition(target.anchoredPosition, pile.Count), pile);
+            IncrementTotalCount();
+            yield return new WaitForSeconds(spawnInterval);
+        }
+    }
+
+    private IEnumerator ClearPile(List<RecapPatient> pile)
+    {
+        // Let the last patient land so the full pile is seen before it disappears.
+        yield return new WaitForSeconds(Mathf.Max(0f, flyDuration - spawnInterval));
+
+        // The effect owns (and destroys) the patients it receives, so hand it a copy.
+        List<RecapPatient> toClear = new List<RecapPatient>(pile);
+        pile.Clear();
+        yield return ClearEffect.Play(toClear);
+    }
+
+    private void SpawnRecapPatient(PatientColor color, Vector2 targetAnchoredPos, List<RecapPatient> pile)
     {
         RecapPatient recap = Instantiate(recapPatientPrefab, recapContainer);
         RectTransform rt = recap.GetComponent<RectTransform>();
@@ -72,23 +106,31 @@ public class RecapController : MonoBehaviour
 
         recap.SetColor(color);
         rt.DOAnchorPos(targetAnchoredPos, flyDuration).SetEase(Ease.OutBack);
-        spawnedRecapPatients.Add(recap);
+        pile.Add(recap);
     }
 
     private void IncrementTotalCount()
     {
         totalCountText.Increment();
-        if(spawnedRecapPatients.Count > _previousMaxRecord)
+        _totalSpawned++;
+        if(_totalSpawned > _previousMaxRecord)
             maxRecordText.Increment();
     }
 
     public void ClearRecap()
     {
-        foreach (RecapPatient recap in spawnedRecapPatients)
-            Destroy(recap.gameObject);
-        spawnedRecapPatients.Clear();
+        DestroyPile(redPile);
+        DestroyPile(bluePile);
+        _totalSpawned = 0;
         totalCountText.ResetCount();
         maxRecordText.ResetCount();
+    }
+
+    private static void DestroyPile(List<RecapPatient> pile)
+    {
+        foreach (RecapPatient recap in pile)
+            Destroy(recap.gameObject);
+        pile.Clear();
     }
 
     private void ToggleButtons(bool active)
