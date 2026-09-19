@@ -38,6 +38,7 @@ public class PlatformZone : MonoBehaviour
         foreach(Patient patient in _dockedPatients)
             patient.ExitAndDespawn();
         _dockedPatients.Clear();
+        HapticsManager.Instance.MediumBuzz();
     }
 
     internal void Reset()

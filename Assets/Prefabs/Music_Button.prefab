@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7402303943700607924}
   - component: {fileID: 1025227594535072072}
   m_Layer: 5
-  m_Name: Hud_Music_Off_Overlay
+  m_Name: Off_Overlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 1504538039059194073}
   - component: {fileID: 1136942699911267065}
   m_Layer: 5
-  m_Name: Hud_Music_Icon
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 8948909966082790659}
   - component: {fileID: 7597602637856718372}
   - component: {fileID: 2098432947958552136}
-  - component: {fileID: 1858009495866900681}
+  - component: {fileID: 7622054556085891353}
   m_Layer: 5
   m_Name: Music_Button
   m_TagString: Untagged
@@ -273,9 +273,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ToggleMusic
+      - m_Target: {fileID: 7622054556085891353}
+        m_TargetAssemblyTypeName: SettingToggleButton, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -285,19 +285,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1858009495866900681}
-        m_TargetAssemblyTypeName: ToggleButton, Assembly-CSharp
-        m_MethodName: ToggleOverlay
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1858009495866900681
+--- !u!114 &7622054556085891353
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -306,7 +294,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 7430051490635266796}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b90b02f01d96407d85891a996fd6ee9, type: 3}
+  m_Script: {fileID: 11500000, guid: ca1dcdd9f7b13487e9de911c3f3feda2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ToggleButton
-  overlay: {fileID: 240954047476358071}
+  m_EditorClassIdentifier: Assembly-CSharp::SettingToggleButton
+  setting: 0
+  offOverlay: {fileID: 240954047476358071}

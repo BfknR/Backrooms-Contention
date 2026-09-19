@@ -83,6 +83,7 @@ public class RecapController : MonoBehaviour
 
             SpawnRecapPatient(color, GetGridPosition(target.anchoredPosition, pile.Count), pile);
             IncrementTotalCount();
+            HapticsManager.Instance.LightTap();
             yield return new WaitForSeconds(spawnInterval);
         }
     }

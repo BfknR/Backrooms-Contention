@@ -13,13 +13,13 @@ public class TestScript : MonoBehaviour
 
     private void OnGUI()
     {
-        if (GUI.Button(new Rect(20, 20, 160, 60), "Game Start"))
-            gameManager.StartGame();
-        if (GUI.Button(new Rect(20, 90, 160, 60), "Start Timer"))
-            DifficultyController.Instance.StartTimer();
+        if (GUI.Button(new Rect(20, 20, 160, 60), "Light Tap"))
+            HapticsManager.Instance.LightTap();
+        if (GUI.Button(new Rect(20, 90, 160, 60), "Medium Buzz"))
+            HapticsManager.Instance.MediumBuzz();
 
-        if (GUI.Button(new Rect(20, 160, 160, 60), "Stop Timer"))
-            DifficultyController.Instance.StopTimer();
+        if (GUI.Button(new Rect(20, 160, 160, 60), "Strong Buzz"))
+            HapticsManager.Instance.StrongBuzz();
 
         if (GUI.Button(new Rect(20, 230, 160, 60), "Spawn Red"))
             SpawnTestPatient(PatientColor.Red);

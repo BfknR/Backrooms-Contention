@@ -78,6 +78,7 @@ public class DragInputManager : MonoBehaviour
         {
             _heldPatient = patient;
             _heldPatient.Freeze();
+            HapticsManager.Instance.LightTap();
         }
     }
 
@@ -93,6 +94,8 @@ public class DragInputManager : MonoBehaviour
         {
             _heldPatient.Unfreeze();
         }
+
+        HapticsManager.Instance.LightTap();
 
         _heldPatient = null;
     }

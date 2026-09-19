@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8347193155033741256}
   - component: {fileID: 2069365368770840897}
   - component: {fileID: 1042238677754041727}
-  - component: {fileID: 918994991705781003}
+  - component: {fileID: 7068082913276511671}
   m_Layer: 5
   m_Name: Sound_Button
   m_TagString: Untagged
@@ -123,9 +123,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ToggleSound
+      - m_Target: {fileID: 7068082913276511671}
+        m_TargetAssemblyTypeName: SettingToggleButton, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -135,19 +135,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 918994991705781003}
-        m_TargetAssemblyTypeName: ToggleButton, Assembly-CSharp
-        m_MethodName: ToggleOverlay
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &918994991705781003
+--- !u!114 &7068082913276511671
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -156,10 +144,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1306938248809166036}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b90b02f01d96407d85891a996fd6ee9, type: 3}
+  m_Script: {fileID: 11500000, guid: ca1dcdd9f7b13487e9de911c3f3feda2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ToggleButton
-  overlay: {fileID: 7536792124575657052}
+  m_EditorClassIdentifier: Assembly-CSharp::SettingToggleButton
+  setting: 1
+  offOverlay: {fileID: 7536792124575657052}
 --- !u!1 &6198794685061703038
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,7 +161,7 @@ GameObject:
   - component: {fileID: 168763309900775735}
   - component: {fileID: 1687993198283847209}
   m_Layer: 5
-  m_Name: Hud_Resume_Icon
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -247,7 +236,7 @@ GameObject:
   - component: {fileID: 2451679798557535257}
   - component: {fileID: 297236899468649935}
   m_Layer: 5
-  m_Name: Hud_Sound_Off_Overlay
+  m_Name: Off_Overlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

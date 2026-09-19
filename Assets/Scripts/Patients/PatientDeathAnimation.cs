@@ -16,7 +16,7 @@ public class PatientDeathAnimation : MonoBehaviour
     public void Play()
     {
         patientSkeleton.AnimationState.SetAnimation(0, "dead", false);
-
+        HapticsManager.Instance.LightTap();
         StartGhost();
     }
 
