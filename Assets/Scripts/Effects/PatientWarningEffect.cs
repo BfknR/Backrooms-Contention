@@ -10,6 +10,10 @@ public class PatientWarningEffect : MonoBehaviour
     private Vector3 baseScale;
     private bool isWarning;
 
+    private bool manualPulseActive;
+    private float manualPulseElapsed;
+    private float manualPulseDuration;
+
     private void Awake()
     {
         baseScale = transform.localScale;
@@ -17,6 +21,22 @@ public class PatientWarningEffect : MonoBehaviour
 
     private void Update()
     {
+        if (manualPulseActive)
+        {
+            manualPulseElapsed += Time.deltaTime;
+            float pulse = (Mathf.Sin(Time.time * pulseSpeed) + 1f) * 0.5f;
+            transform.localScale = baseScale * (1f + pulse * scaleAmount);
+
+            if (manualPulseElapsed >= manualPulseDuration)
+            {
+                manualPulseActive = false;
+                transform.localScale = baseScale;
+            }
+            return;
+        }
+
+        if(patientTimer == null) return;
+
         float percent = patientTimer.ElapsedPercent;
 
         if (percent >= 1f)
@@ -36,5 +56,12 @@ public class PatientWarningEffect : MonoBehaviour
             isWarning = false;
             transform.localScale = baseScale;
         }
+    }
+
+    public void PlayManualPulse(float duration)
+    {
+        manualPulseActive = true;
+        manualPulseElapsed = 0f;
+        manualPulseDuration = duration;
     }
 }

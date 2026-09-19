@@ -12,6 +12,8 @@ public class PatientPool : MonoBehaviour
     private readonly Queue<Patient> pool = new Queue<Patient>();
 
     private readonly List<Patient> _activePatients = new List<Patient>();
+    
+    public IReadOnlyList<Patient> ActivePatients => _activePatients;
 
     private void Awake()
     {

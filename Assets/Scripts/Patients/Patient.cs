@@ -13,12 +13,10 @@ public class Patient : MonoBehaviour
     [SerializeField] private string movingLayer;
     [SerializeField] private string grabbedLayer;
 
-    public event Action OnCorrectlySorted;
-    public PatientColor Color { get; private set; }
-
     private ErrandMovement _movement;
     private PatientTimer _timer;
     private PatientDeathAnimation _deathAnimation;
+    private PatientWarningEffect _warningEffect;
     private SkeletonAnimation _skeletonAnimation;
     private Collider2D _collider;
     private MeshRenderer _renderer;
@@ -26,6 +24,10 @@ public class Patient : MonoBehaviour
     private GroundShadow _groundShadow;
 
     private string _walkingAnimationName;
+
+    public event Action OnCorrectlySorted;
+    public event Action OnDied;
+    public PatientColor Color { get; private set; }
 
     private void Awake()
     {
@@ -37,6 +39,42 @@ public class Patient : MonoBehaviour
         _skeletonAnimation = GetComponent<SkeletonAnimation>();
         _pendulumSwing = GetComponent<PendulumSwing>();
         _groundShadow = GetComponent<GroundShadow>();
+        _warningEffect = GetComponent<PatientWarningEffect>();
+    }
+
+    private void OnEnable()
+    {
+        _timer.OnTimeout += HandleTimeout;
+        _deathAnimation.OnDeathAnimationComplete += HandleDied;
+    }
+
+    private void OnDisable()
+    {
+        _timer.OnTimeout -= HandleTimeout;
+        _deathAnimation.OnDeathAnimationComplete -= HandleDied;
+    }
+
+    private void HandleTimeout()
+    {
+        Kill();
+    }
+
+    private void HandleDied()
+    {
+        OnDied?.Invoke();
+        TriggerGameOver();
+    }
+
+    private void HandleExitComplete()
+    {
+        _movement.OnEntryComplete -= HandleExitComplete;
+        PatientPool.Instance.Release(this);
+    }
+
+    private void TriggerGameOver()
+    {
+        GameStateManager.Instance.SetState(GameState.GameOver);
+        PatientPool.Instance.Release(this);
     }
 
     public void Initialize(PatientColor color)
@@ -49,29 +87,22 @@ public class Patient : MonoBehaviour
         _timer.Initialize(config.baseTimeoutSeconds);
     }
 
-    private void OnEnable()
+    public void Pause()
     {
-        _timer.OnTimeout += HandleTimeout;
-        _deathAnimation.OnDeathAnimationComplete += TriggerGameOver;
+        _movement.Freeze();
+        _timer.Toggle(false);
     }
 
-    private void OnDisable()
+    public void PlayWarning(float duration)
     {
-        _timer.OnTimeout -= HandleTimeout;
-        _deathAnimation.OnDeathAnimationComplete -= TriggerGameOver;
+        _warningEffect.PlayManualPulse(duration);
     }
 
-    private void HandleTimeout()
+    public void Kill()
     {
         _movement.Freeze();
         _collider.enabled = false;
         _deathAnimation.Play();
-    }
-
-    private void TriggerGameOver()
-    {
-        GameStateManager.Instance.SetState(GameState.GameOver);
-        PatientPool.Instance.Release(this);
     }
 
     public void Freeze(){
@@ -98,6 +129,7 @@ public class Patient : MonoBehaviour
     {
         _timer.Toggle(false);
     }
+
     public void SetColor(PatientColor color)
     {
         _skeletonAnimation.skeleton.SetSkin(color == PatientColor.Blue ? "03_blue" : "02_red");
@@ -127,11 +159,5 @@ public class Patient : MonoBehaviour
         _skeletonAnimation.skeleton.SetSkin("01_normal");
         _movement.OnEntryComplete += HandleExitComplete;
         _movement.MoveToPoint(exitPoint);
-    }
-
-    private void HandleExitComplete()
-    {
-        _movement.OnEntryComplete -= HandleExitComplete;
-        PatientPool.Instance.Release(this);
     }
 }

@@ -1,35 +1,11 @@
-using TMPro;
 using UnityEngine;
 
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private GameObject gameOverPanel;
-    [SerializeField] private RecapController recapController;
 
-    private void OnEnable()
-    {
-        recapController.OnRecapFinished += HandleRecapFinished;
-        GameStateManager.Instance.OnStateChanged += HandleStateChanged;
-    }
-    private void OnDisable()
-    {
-        recapController.OnRecapFinished -= HandleRecapFinished;
-        GameStateManager.Instance.OnStateChanged -= HandleStateChanged;
-    }
-
-    private void HandleRecapFinished()
-    {
-        //finalScoreText.text = ScoreManager.Instance.CurrentScore.ToString() + "!";
-    }
-    private void HandleStateChanged(GameState newState)
-    {
-        if(newState == GameState.GameOver)
-        {
-            gameOverPanel.SetActive(true);
-        }
-        else
-            gameOverPanel.SetActive(false);
-    }
+    public void Show() => gameOverPanel.SetActive(true);
+    public void Hide() => gameOverPanel.SetActive(false);
 
     public void OnRestartButtonPressed()
     {

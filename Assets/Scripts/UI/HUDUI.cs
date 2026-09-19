@@ -8,20 +8,16 @@ public class HUDUI : MonoBehaviour
     
     private void OnEnable()
     {
-        GameStateManager.Instance.OnStateChanged += HandleGameStateChanged;
         ScoreManager.Instance.OnScoreChanged += HandleScoreChanged;
     }
 
     private void OnDisable()
     {
-        GameStateManager.Instance.OnStateChanged -= HandleGameStateChanged;
-        ScoreManager.Instance.OnScoreChanged -= HandleScoreChanged;       
+        ScoreManager.Instance.OnScoreChanged -= HandleScoreChanged;
     }
 
-    private void HandleGameStateChanged(GameState state)
-    {
-        hudPanel.SetActive(state == GameState.Playing);
-    }
+    public void Show() => hudPanel.SetActive(true);
+    public void Hide() => hudPanel.SetActive(false);
 
     private void HandleScoreChanged(int newScore)
     {

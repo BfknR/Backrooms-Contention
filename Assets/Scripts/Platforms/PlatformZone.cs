@@ -28,6 +28,7 @@ public class PlatformZone : MonoBehaviour
         }
         else
         {
+            GameOverContext.OffendingPatient = patient;
             GameStateManager.Instance.SetState(GameState.GameOver);
         }
     }
