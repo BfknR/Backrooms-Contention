@@ -51,11 +51,6 @@ public class GameManager : MonoBehaviour
     {
         loadingScreenController.OnLoadingComplete -= OnLoadingFinished;
         DecideInitialState();
-
-        if(!TutorialController.IsTutorialCompleted)
-            GameStateManager.Instance.SetState(GameState.Tutorial);
-        else
-            GameStateManager.Instance.SetState(GameState.MainMenu);
     }
 
     private void DecideInitialState()

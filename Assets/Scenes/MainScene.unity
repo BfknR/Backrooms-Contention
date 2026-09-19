@@ -1901,8 +1901,8 @@ MonoBehaviour:
   gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   gameManager: {fileID: 966574243}
   dialogueUI: {fileID: 0}
-  testRedCount: 10
-  testBlueCount: 10
+  testRedCount: 100
+  testBlueCount: 100
 --- !u!114 &461677641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4455,7 +4455,7 @@ MonoBehaviour:
   uiManager: {fileID: 2013023922}
   platforms: []
   wrongPlatformWarningDuration: 0.6
-  deathStaggerDelay: 0
+  deathStaggerDelay: 0.05
   debugForceTutorial: 0
   debugSkipLoadingScreen: 1
 --- !u!114 &966574244
@@ -6022,7 +6022,9 @@ MonoBehaviour:
   - {fileID: 2096992023}
   - {fileID: 280952244}
   spacing: 150
-  maxPerRow: 5
+  columns: 5
+  rows: 5
+  clearEffect: {fileID: 0}
   spawnPoint: {fileID: 1821183652}
   spawnInterval: 0.05
   flyDuration: 0.4
