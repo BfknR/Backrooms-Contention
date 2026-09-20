@@ -893,6 +893,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 835cce49bcd28446cb82b369c79b0ff6, type: 3}
   - {fileID: 8300000, guid: 9d2c5c925d00f47d09c2a9cff954bd4b, type: 3}
   - {fileID: 8300000, guid: 7d0e8d112c3be400dbe5fa787f34932f, type: 3}
+  character: {fileID: 1846209055}
   charactersPerSecond: 30
   playSoundEveryNCharacters: 4
   bounceHeight: 40
@@ -3831,7 +3832,7 @@ MonoBehaviour:
   wrongPlatformWarningDuration: 0.6
   deathStaggerDelay: 0.05
   debugForceTutorial: 0
-  debugSkipLoadingScreen: 1
+  debugSkipLoadingScreen: 0
 --- !u!114 &966574244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3874,36 +3875,46 @@ MonoBehaviour:
   - type: 0
     text: 'Hello! You must be the new head of the Containment Division. '
     blockScreen: 1
+    handPose: 1
   - type: 0
     text: "I am Doctor Lisa Lessons. I am in charge of looking after newcomers such
       as yourself.\t"
     blockScreen: 1
+    handPose: 1
   - type: 1
     text: 
     blockScreen: 1
+    handPose: 0
   - type: 0
     text: Look at that guy! He looks... Sick. Move it to the <color=blue>BLUE CONTENTION
       ZONE </color>.
     blockScreen: 1
+    handPose: 0
   - type: 3
     text: 
     blockScreen: 0
+    handPose: 0
   - type: 0
     text: Thank you! You must be fast so we can treat them before it's too late.
     blockScreen: 1
+    handPose: 2
   - type: 2
     text: 
     blockScreen: 1
+    handPose: 2
   - type: 0
     text: Another of our explorers coming back! Quick, move them to the <color=red>RED
       CONTENTION ZONE</color>.
     blockScreen: 1
+    handPose: 0
   - type: 3
     text: 
     blockScreen: 0
+    handPose: 0
   - type: 0
     text: Okey you've got this. See you on the next level!
     blockScreen: 1
+    handPose: 1
   tutorialSpawnPoint: {fileID: 213277966}
   redPlatform: {fileID: 1822630156}
   bluePlatform: {fileID: 2041189892}
@@ -6459,6 +6470,7 @@ GameObject:
   - component: {fileID: 1846209052}
   - component: {fileID: 1846209054}
   - component: {fileID: 1846209053}
+  - component: {fileID: 1846209055}
   m_Layer: 5
   m_Name: TutorialDoctor
   m_TagString: Untagged
@@ -6523,6 +6535,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1846209051}
   m_CullTransparentMesh: 1
+--- !u!114 &1846209055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846209051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3463d2e5dc2214bd68442626b9b7f516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueCharacter
+  image: {fileID: 1846209053}
+  handFrames:
+  - pose: 2
+    eyesOpenMouthOpen: {fileID: 21300000, guid: 121093877e8b44633a302a268bf7160e, type: 3}
+    eyesOpenMouthClosed: {fileID: 21300000, guid: 86ff841b3cd3d4d43b437097cf321639, type: 3}
+    eyesClosedMouthOpen: {fileID: 21300000, guid: 8d22f26ebaeb84ce6876fd4983882743, type: 3}
+    eyesClosedMouthClosed: {fileID: 21300000, guid: 1e917641376384d9a9afc985a16d768a, type: 3}
+  - pose: 0
+    eyesOpenMouthOpen: {fileID: 21300000, guid: 4edd898991b0b4933ae1d8ceddfd6e07, type: 3}
+    eyesOpenMouthClosed: {fileID: 21300000, guid: efc9d6b97f34b49b58d61782f7649b13, type: 3}
+    eyesClosedMouthOpen: {fileID: 21300000, guid: 9de0b6c0c8b114a46bd55ec8e09a9c8c, type: 3}
+    eyesClosedMouthClosed: {fileID: 21300000, guid: a958766b7cdeb4d6f9523308d480cda2, type: 3}
+  - pose: 1
+    eyesOpenMouthOpen: {fileID: 21300000, guid: af6cc024591b448bba7053b2b01aeb77, type: 3}
+    eyesOpenMouthClosed: {fileID: 21300000, guid: 47b90f0b8a0f74faf8e2b6fc5a392001, type: 3}
+    eyesClosedMouthOpen: {fileID: 21300000, guid: 7343d157ff9ec45bab19c6b91f18c465, type: 3}
+    eyesClosedMouthClosed: {fileID: 21300000, guid: 104724feb8a75406c92bab233d0a35c1, type: 3}
+  minBlinkInterval: 2
+  maxBlinkInterval: 5
+  blinkDuration: 0.12
+  bounceHeight: 0
+  bounceDuration: 0.12
+  stretchScale: 1.01
 --- !u!1 &1891930486
 GameObject:
   m_ObjectHideFlags: 0

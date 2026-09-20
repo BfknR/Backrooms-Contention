@@ -49,7 +49,9 @@ public class PatientPool : MonoBehaviour
 
     public void Release(Patient patient)
     {
-        _activePatients.Remove(patient);
+        // Releasing twice would queue the same instance twice and hand it out to two spawns.
+        if (!_activePatients.Remove(patient)) return;
+
         patient.Unfreeze();
         patient.gameObject.SetActive(false);
         pool.Enqueue(patient);

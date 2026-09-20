@@ -11,7 +11,21 @@ public class PatientDeathAnimation : MonoBehaviour
     [SerializeField] private float ghostRiseDistance = 2f;
     [SerializeField] private float ghostRiseDuration = 2f;
 
+    private Vector3 _ghostRestLocalPosition;
+    private Sequence _ghostSequence;
+
     public event Action OnDeathAnimationComplete;
+
+    private void Awake()
+    {
+        _ghostRestLocalPosition = ghostSkeleton.transform.localPosition;
+    }
+
+    private void OnDisable()
+    {
+        // A released patient must not finish a tween later, once it may have been reused.
+        _ghostSequence?.Kill();
+    }
 
     public void Play()
     {
@@ -22,6 +36,11 @@ public class PatientDeathAnimation : MonoBehaviour
 
     private void StartGhost()
     {
+        // The ghost is left risen and faded by the previous death, so restore it on every use.
+        _ghostSequence?.Kill();
+        ghostSkeleton.transform.localPosition = _ghostRestLocalPosition;
+        ghostSkeleton.skeleton.A = 1f;
+
         ghostSkeleton.gameObject.SetActive(true);
         ghostSkeleton.AnimationState.SetAnimation(0, "flagelante", true);
 
@@ -33,9 +52,11 @@ public class PatientDeathAnimation : MonoBehaviour
         seq.Join(DOFadeSkeleton(ghostSkeleton, 0f, ghostRiseDuration));
         seq.OnComplete(() =>
         {
+            _ghostSequence = null; // finished tweens auto-kill, so don't hold a reference that may be recycled
             ghostSkeleton.gameObject.SetActive(false);
             OnDeathAnimationComplete?.Invoke();
         });
+        _ghostSequence = seq;
     }
 
     private Tweener DOFadeSkeleton(SkeletonAnimation skeleton, float targetAlpha, float duration)

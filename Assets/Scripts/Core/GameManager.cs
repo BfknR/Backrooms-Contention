@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlatformZone[] platforms;
     [SerializeField] private float wrongPlatformWarningDuration = 0.6f;
     [SerializeField] private float deathStaggerDelay = 0.15f;
+    [Tooltip("Safety net: the longest the game-over sequence waits for patients to finish dying before force-releasing them.")]
+    [SerializeField] private float deathWaitTimeout = 5f;
 
 #if UNITY_EDITOR
     [Header("DEBUG - Editor Only")]
@@ -134,26 +136,19 @@ public class GameManager : MonoBehaviour
             offender.PlayWarning(wrongPlatformWarningDuration);
             yield return new WaitForSeconds(wrongPlatformWarningDuration);
 
-            bool offenderDied = false;
-            Action onOffenderDied = () => offenderDied = true;
-            offender.OnDied += onOffenderDied;
             offender.Kill();
-            yield return new WaitUntil(() => offenderDied);
-            offender.OnDied -= onOffenderDied;
+            yield return WaitUntilOrTimeout(() => offender.State == PatientState.Pooled, deathWaitTimeout);
         }
 
-        int remaining = others.Count;
         foreach (Patient p in others)
         {
-            Action handler = null;
-            handler = () => { remaining--; p.OnDied -= handler; };
-            p.OnDied += handler;
             p.Kill();
-            Debug.Log($"Remaining: {remaining}");
             yield return new WaitForSeconds(deathStaggerDelay);
         }
 
-        yield return new WaitUntil(() => remaining <= 0);
+        // A patient releases itself once its death animation ends. Waiting on that state, rather than
+        // counting death events, means a patient that never signals cannot stall the game over.
+        yield return WaitUntilOrTimeout(() => others.TrueForAll(p => p.State == PatientState.Pooled), deathWaitTimeout);
 
         PatientPool.Instance.ReleaseAll(); // safety net for any stragglers not captured above
 
@@ -162,6 +157,16 @@ public class GameManager : MonoBehaviour
         
         ReviewPrompter.Instance.TryPrompt(true);
         InputBlocker.SetBlocking(false);
+    }
+
+    private static IEnumerator WaitUntilOrTimeout(Func<bool> condition, float timeout)
+    {
+        float elapsed = 0f;
+        while (!condition() && elapsed < timeout)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
     }
 
     public void StartGame()

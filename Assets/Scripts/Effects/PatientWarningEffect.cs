@@ -9,6 +9,7 @@ public class PatientWarningEffect : MonoBehaviour
 
     private Vector3 baseScale;
     private bool isWarning;
+    private bool isStopped;
 
     private bool manualPulseActive;
     private float manualPulseElapsed;
@@ -21,6 +22,8 @@ public class PatientWarningEffect : MonoBehaviour
 
     private void Update()
     {
+        if (isStopped) return;
+
         if (manualPulseActive)
         {
             manualPulseElapsed += Time.deltaTime;
@@ -60,6 +63,7 @@ public class PatientWarningEffect : MonoBehaviour
 
     public void PlayManualPulse(float duration)
     {
+        isStopped = false;
         manualPulseActive = true;
         manualPulseElapsed = 0f;
         manualPulseDuration = duration;
@@ -69,7 +73,16 @@ public class PatientWarningEffect : MonoBehaviour
     {
         manualPulseActive = false;
         isWarning = false;
+        isStopped = true;
         transform.localScale = baseScale;
-        enabled = false;
+    }
+
+    /// <summary>Clears any Stop() so a pooled patient pulses again when reused.</summary>
+    public void ResetState()
+    {
+        manualPulseActive = false;
+        isWarning = false;
+        isStopped = false;
+        transform.localScale = baseScale;
     }
 }

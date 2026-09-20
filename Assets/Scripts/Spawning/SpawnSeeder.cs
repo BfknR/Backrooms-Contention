@@ -26,6 +26,7 @@ public class SpawnSeeder : MonoBehaviour
         _elapsedTime = 0f;
         _nextSeedIndex = 0;
         _isSeeding = true;
+        topDoor.ResetSpawnTimer();
         topDoor.SetActive(false);
         bottomDoor.SetActive(false);
     }

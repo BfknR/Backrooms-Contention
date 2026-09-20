@@ -17,6 +17,10 @@ public class DragInputManager : MonoBehaviour
     {
         if(InputBlocker.IsBlocking) return;
 
+        // The held patient can die (game over) while input is blocked, and may be pooled or reused by now.
+        if(_heldPatient != null && _heldPatient.State != PatientState.Held)
+            _heldPatient = null;
+
         Vector2? pointerCurrentPos = null;
         bool pointerDown = false;
         bool pointerUp = false;
@@ -74,7 +78,7 @@ public class DragInputManager : MonoBehaviour
     {
         Physics2D.SyncTransforms();
         Collider2D hit = Physics2D.OverlapPoint(worldPos);
-        if(hit != null && hit.TryGetComponent(out Patient patient))
+        if(hit != null && hit.TryGetComponent(out Patient patient) && patient.State == PatientState.Walking)
         {
             _heldPatient = patient;
             _heldPatient.Freeze();

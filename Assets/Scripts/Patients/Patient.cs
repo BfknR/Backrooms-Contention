@@ -2,6 +2,8 @@ using System;
 using Spine.Unity;
 using UnityEngine;
 
+public enum PatientState {Pooled, Walking, Held, Docked, Exiting, Dying}
+
 [RequireComponent(typeof(ErrandMovement), typeof(PatientTimer))]
 public class Patient : MonoBehaviour
 {
@@ -26,8 +28,8 @@ public class Patient : MonoBehaviour
     private string _walkingAnimationName;
 
     public event Action OnCorrectlySorted;
-    public event Action OnDied;
     public PatientColor Color { get; private set; }
+    public PatientState State { get; private set; } = PatientState.Pooled;
 
     private void Awake()
     {
@@ -46,40 +48,43 @@ public class Patient : MonoBehaviour
     {
         _timer.OnTimeout += HandleTimeout;
         _deathAnimation.OnDeathAnimationComplete += HandleDied;
+        _movement.OnEntryComplete += HandleEntryComplete;
     }
 
     private void OnDisable()
     {
         _timer.OnTimeout -= HandleTimeout;
         _deathAnimation.OnDeathAnimationComplete -= HandleDied;
+        _movement.OnEntryComplete -= HandleEntryComplete;
+        State = PatientState.Pooled; // the pool deactivates released patients
     }
 
     private void HandleTimeout()
     {
-        Kill();
+        // Ends the game immediately, the same way a wrong-platform drop does. The game-over
+        // sequence then plays this patient's death first, as the offender.
+        _movement.Freeze();
+        _collider.enabled = false;
+        GameOverContext.Trigger(this);
     }
 
     private void HandleDied()
     {
-        OnDied?.Invoke();
-        TriggerGameOver();
-    }
-
-    private void HandleExitComplete()
-    {
-        _movement.OnEntryComplete -= HandleExitComplete;
         PatientPool.Instance.Release(this);
     }
 
-    private void TriggerGameOver()
+    private void HandleEntryComplete()
     {
-        GameStateManager.Instance.SetState(GameState.GameOver);
+        // Also fires when a patient reaches its spawn zone or a platform, so only exiting counts.
+        if (State != PatientState.Exiting) return;
         PatientPool.Instance.Release(this);
     }
 
     public void Initialize(PatientColor color)
     {
         Color = color;
+        State = PatientState.Walking;
+        _warningEffect.ResetState();
         _movement.Initialize(ScreenBounds.GetCenterZone(config));
         SetColor(color);
         _walkingAnimationName = walkAnimationNames[UnityEngine.Random.Range(0, walkAnimationNames.Length)];
@@ -101,6 +106,9 @@ public class Patient : MonoBehaviour
 
     public void Kill()
     {
+        if (State == PatientState.Dying || State == PatientState.Pooled) return;
+
+        State = PatientState.Dying;
         _movement.Freeze();
         _warningEffect.Stop();
         _collider.enabled = false;
@@ -115,6 +123,7 @@ public class Patient : MonoBehaviour
         _skeletonAnimation.AnimationState.SetAnimation(0, grabAnimationName, true);
         _groundShadow.Show(transform.position);
         _timer.Toggle(false);
+        State = PatientState.Held;
     }
     public void Unfreeze()
     {
@@ -126,6 +135,7 @@ public class Patient : MonoBehaviour
         _groundShadow.UpdatePosition(_pendulumSwing.LastKnownBasePosition);
         _groundShadow.Hide();
         _timer.Toggle(true);
+        State = PatientState.Walking;
     }
     public void StopTimer()
     {
@@ -152,14 +162,15 @@ public class Patient : MonoBehaviour
         Unfreeze();
         StopTimer();
         _collider.enabled = false;
+        State = PatientState.Docked;
         OnCorrectlySorted?.Invoke();
     }
 
     public void ExitAndDespawn()
     {
+        State = PatientState.Exiting;
         Vector3 exitPoint = ScreenBounds.GetNearestHorizontalScreenExitPoint(transform.position);
         _skeletonAnimation.skeleton.SetSkin("01_normal");
-        _movement.OnEntryComplete += HandleExitComplete;
         _movement.MoveToPoint(exitPoint);
     }
 }
