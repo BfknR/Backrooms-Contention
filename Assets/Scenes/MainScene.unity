@@ -1517,7 +1517,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &461677638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1561,8 +1561,8 @@ MonoBehaviour:
   gameConfig: {fileID: 11400000, guid: cda4213b8a6a3480cbcdbc060587f0c7, type: 2}
   gameManager: {fileID: 966574243}
   dialogueUI: {fileID: 0}
-  testRedCount: 100
-  testBlueCount: 100
+  testRedCount: 10
+  testBlueCount: 10
 --- !u!114 &461677641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3830,8 +3830,8 @@ MonoBehaviour:
   platforms: []
   wrongPlatformWarningDuration: 0.6
   deathStaggerDelay: 0.05
-  debugForceTutorial: 1
-  debugSkipLoadingScreen: 0
+  debugForceTutorial: 0
+  debugSkipLoadingScreen: 1
 --- !u!114 &966574244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5146,7 +5146,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1556918037
 MonoBehaviour:
@@ -5339,6 +5339,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1692301090}
   - component: {fileID: 1692301091}
+  - component: {fileID: 1692301094}
+  - component: {fileID: 1692301093}
+  - component: {fileID: 1692301092}
   m_Layer: 0
   m_Name: RECAP_MANAGER
   m_TagString: Untagged
@@ -5385,10 +5388,94 @@ MonoBehaviour:
   spacing: 150
   columns: 5
   rows: 5
-  clearEffect: {fileID: 0}
+  clearEffect: {fileID: 1692301094}
+  confettiEffect: {fileID: 1692301093}
+  screenShake: {fileID: 1692301092}
   spawnPoint: {fileID: 1821183652}
   spawnInterval: 0.05
   flyDuration: 0.4
+  slowdownCount: 10
+  slowestInterval: 0.5
+  slowdownCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1692301092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692301089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6bcf84ca78b14ebf8911b7e3c890c44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenShake
+  target: {fileID: 1556918036}
+  duration: 0.12
+  strength: 12
+  vibrato: 25
+--- !u!114 &1692301093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692301089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0650aff60c349442aa2dca0a6fec27b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecapConfettiEffect
+  canvasRect: {fileID: 1556918036}
+  pieceCount: 90
+  pieceSize: {x: 22, y: 36}
+  lifetimeRange: {x: 2, y: 3}
+  launchSpeed: 1.7
+  gravity: 2
+  colors:
+  - {r: 1, g: 0.25, b: 0.3, a: 1}
+  - {r: 0.3, g: 0.6, b: 1, a: 1}
+  - {r: 1, g: 0.85, b: 0.2, a: 1}
+  - {r: 0.35, g: 0.9, b: 0.5, a: 1}
+  - {r: 1, g: 0.5, b: 0.85, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &1692301094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692301089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4212c599d7994f0fa06ad0537141892, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShrinkRecapClearEffect
+  shrinkDuration: 0.25
+  stagger: 0.01
+  ease: 26
 --- !u!1 &1698492663
 GameObject:
   m_ObjectHideFlags: 0

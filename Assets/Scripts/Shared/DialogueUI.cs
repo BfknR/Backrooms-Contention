@@ -12,6 +12,7 @@ public class DialogueUI : MonoBehaviour
     [SerializeField] private Button backgroundTapCatcher;
     [SerializeField] private AudioSource typeSfxSource;
     [SerializeField] private AudioClip[] typeSounds;
+    [SerializeField] private DialogueCharacter character;
 
     [SerializeField] private float charactersPerSecond = 30f;
     [SerializeField] private int playSoundEveryNCharacters = 3;
@@ -38,9 +39,10 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(false);
     }
 
-    public void ShowLine(string text, bool blockScreen, Action onAdvanceCallback)
+    public void ShowLine(string text, bool blockScreen, Action onAdvanceCallback, HandPose handPose = HandPose.Down)
     {
         dialoguePanel.SetActive(true);
+        character.SetHand(handPose);
         onAdvance = onAdvanceCallback;
 
         if(blockScreen) InputBlocker.SetBlocking(true);
@@ -69,6 +71,7 @@ public class DialogueUI : MonoBehaviour
             dialogueText.maxVisibleCharacters = dialogueText.textInfo.characterCount;
             dialogueText.ForceMeshUpdate();
             activeBounces.Clear();
+            character.CloseMouth();
             isRevealing = false;
             return;
         }
@@ -110,6 +113,7 @@ public class DialogueUI : MonoBehaviour
             yield return null;
         }
 
+        character.CloseMouth();
         isRevealing = false;
     }
 
@@ -118,11 +122,16 @@ public class DialogueUI : MonoBehaviour
         dialogueText.maxVisibleCharacters = charIndex + 1;
         dialogueText.ForceMeshUpdate();
 
-        if(typeSounds.Length > 0 && charIndex % playSoundEveryNCharacters == 0)
+        if(charIndex % playSoundEveryNCharacters == 0)
         {
-            AudioClip clip = typeSounds[UnityEngine.Random.Range(0, typeSounds.Length)];
-            typeSfxSource.pitch = 1.5f;
-            typeSfxSource.PlayOneShot(clip);
+            character.ToggleMouth();
+
+            if(typeSounds.Length > 0)
+            {
+                AudioClip clip = typeSounds[UnityEngine.Random.Range(0, typeSounds.Length)];
+                typeSfxSource.pitch = 1.5f;
+                typeSfxSource.PlayOneShot(clip);
+            }
         }
 
         TMP_CharacterInfo charInfo = dialogueText.textInfo.characterInfo[charIndex];

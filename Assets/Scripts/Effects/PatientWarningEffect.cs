@@ -64,4 +64,12 @@ public class PatientWarningEffect : MonoBehaviour
         manualPulseElapsed = 0f;
         manualPulseDuration = duration;
     }
+
+    public void Stop()
+    {
+        manualPulseActive = false;
+        isWarning = false;
+        transform.localScale = baseScale;
+        enabled = false;
+    }
 }

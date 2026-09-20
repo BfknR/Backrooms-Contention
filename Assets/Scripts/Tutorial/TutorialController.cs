@@ -11,6 +11,7 @@ public class TutorialStep
     public StepType type;
     [TextArea] public string text;
     public bool blockScreen;
+    public HandPose handPose;
 }
 
 public class TutorialController : MonoBehaviour
@@ -71,7 +72,7 @@ public class TutorialController : MonoBehaviour
     private IEnumerator ShowLine(TutorialStep step)
     {
         waitingForAdvance = true;
-        dialogueUI.ShowLine(step.text, step.blockScreen, () => waitingForAdvance = false);
+        dialogueUI.ShowLine(step.text, step.blockScreen, () => waitingForAdvance = false, step.handPose);
         yield return new WaitUntil(() => !waitingForAdvance);
     }
 

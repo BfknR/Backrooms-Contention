@@ -89,6 +89,7 @@ public class Patient : MonoBehaviour
 
     public void Pause()
     {
+        _warningEffect.Stop();
         _movement.Freeze();
         _timer.Toggle(false);
     }
@@ -101,6 +102,7 @@ public class Patient : MonoBehaviour
     public void Kill()
     {
         _movement.Freeze();
+        _warningEffect.Stop();
         _collider.enabled = false;
         _deathAnimation.Play();
     }
