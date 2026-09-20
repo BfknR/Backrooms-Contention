@@ -23,29 +23,22 @@ public class RecapController : MonoBehaviour
     [SerializeField] private int columns = 5;
     [SerializeField] private int rows = 5;
     [SerializeField] private RecapClearEffect clearEffect;
+    [SerializeField] private RecapConfettiEffect confettiEffect;
+    [SerializeField] private ScreenShake screenShake;
 
     [SerializeField] private RectTransform spawnPoint;
     [SerializeField] private float spawnInterval = 0.05f;
     [SerializeField] private float flyDuration = 0.4f;
 
+    [SerializeField] private int slowdownCount = 10;
+    [SerializeField] private float slowestInterval = 0.5f;
+    [SerializeField] private AnimationCurve slowdownCurve = new AnimationCurve(new Keyframe(0f, 0f, 0f, 0f), new Keyframe(1f, 1f, 2f, 2f));
 
     private int _previousMaxRecord;
     private int _totalSpawned;
+    private bool _isNewRecord;
 
     public event Action OnRecapFinished;
-
-    // Falls back to a component on this object, then to the shrink effect, so it works without scene wiring.
-    private RecapClearEffect ClearEffect
-    {
-        get
-        {
-            if (clearEffect == null)
-                clearEffect = GetComponent<RecapClearEffect>();
-            if (clearEffect == null)
-                clearEffect = gameObject.AddComponent<ShrinkRecapClearEffect>();
-            return clearEffect;
-        }
-    }
 
     private Vector2 GetGridPosition(Vector2 origin, int index)
     {
@@ -63,6 +56,11 @@ public class RecapController : MonoBehaviour
         int blue = ScoreManager.Instance.BlueCount;
 
         maxRecordText.SetStartingValue(_previousMaxRecord);
+
+        // With no previous record (first game) everything is a "record", so the hype is skipped.
+        _isNewRecord = _previousMaxRecord > 0 && red + blue > _previousMaxRecord;
+        if (_isNewRecord && (confettiEffect == null || screenShake == null))
+            Debug.LogWarning("RecapController: confettiEffect or screenShake is not assigned, so those record effects will be skipped.");
 
         yield return SpawnPile(PatientColor.Red, red, redPile, redPileTarget);
         yield return SpawnPile(PatientColor.Blue, blue, bluePile, bluePileTarget);
@@ -84,8 +82,31 @@ public class RecapController : MonoBehaviour
             SpawnRecapPatient(color, GetGridPosition(target.anchoredPosition, pile.Count), pile);
             IncrementTotalCount();
             HapticsManager.Instance.LightTap();
-            yield return new WaitForSeconds(spawnInterval);
+            PlayRecordEffects();
+            yield return new WaitForSeconds(GetSpawnInterval());
         }
+    }
+
+    // Eases from spawnInterval to slowestInterval over the last patients before the old record is reached.
+    private float GetSpawnInterval()
+    {
+        int span = Mathf.Min(slowdownCount, _previousMaxRecord);
+        if (!_isNewRecord || span <= 0 || _totalSpawned >= _previousMaxRecord)
+            return spawnInterval;
+
+        float t = Mathf.Clamp01((_totalSpawned - (_previousMaxRecord - span)) / (float)span);
+        return Mathf.Lerp(spawnInterval, slowestInterval, slowdownCurve.Evaluate(t));
+    }
+
+    private void PlayRecordEffects()
+    {
+        if (!_isNewRecord)
+            return;
+
+        if (_totalSpawned == _previousMaxRecord && confettiEffect != null)
+            confettiEffect.Play();
+        else if (_totalSpawned > _previousMaxRecord && screenShake != null)
+            screenShake.Shake();
     }
 
     private IEnumerator ClearPile(List<RecapPatient> pile)
@@ -96,7 +117,15 @@ public class RecapController : MonoBehaviour
         // The effect owns (and destroys) the patients it receives, so hand it a copy.
         List<RecapPatient> toClear = new List<RecapPatient>(pile);
         pile.Clear();
-        yield return ClearEffect.Play(toClear);
+
+        if (clearEffect == null)
+        {
+            Debug.LogError("RecapController: clearEffect is not assigned, clearing the pile without an effect.");
+            DestroyPile(toClear);
+            yield break;
+        }
+
+        yield return clearEffect.Play(toClear);
     }
 
     private void SpawnRecapPatient(PatientColor color, Vector2 targetAnchoredPos, List<RecapPatient> pile)
@@ -123,6 +152,8 @@ public class RecapController : MonoBehaviour
         DestroyPile(redPile);
         DestroyPile(bluePile);
         _totalSpawned = 0;
+        if (confettiEffect != null) confettiEffect.Clear();
+        if (screenShake != null) screenShake.Stop();
         totalCountText.ResetCount();
         maxRecordText.ResetCount();
     }
