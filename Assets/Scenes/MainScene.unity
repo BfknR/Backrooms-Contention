@@ -1937,7 +1937,7 @@ GameObject:
   - component: {fileID: 529265638}
   - component: {fileID: 529265637}
   m_Layer: 5
-  m_Name: DialogueImage (1)
+  m_Name: DialogueShadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2350,7 +2350,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &639685363
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3830,7 +3830,7 @@ MonoBehaviour:
   platforms: []
   wrongPlatformWarningDuration: 0.6
   deathStaggerDelay: 0.05
-  debugForceTutorial: 0
+  debugForceTutorial: 1
   debugSkipLoadingScreen: 0
 --- !u!114 &966574244
 MonoBehaviour:
@@ -6017,6 +6017,7 @@ GameObject:
   - component: {fileID: 1820007613}
   - component: {fileID: 1820007615}
   - component: {fileID: 1820007614}
+  - component: {fileID: 1820007616}
   m_Layer: 5
   m_Name: DialogueArrow
   m_TagString: Untagged
@@ -6081,6 +6082,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1820007612}
   m_CullTransparentMesh: 1
+--- !u!114 &1820007616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820007612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a08bc8b3740b403581a7f5ccc7352a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BobbingArrow
+  distance: 10
+  duration: 0.5
 --- !u!1 &1821183651
 GameObject:
   m_ObjectHideFlags: 0
