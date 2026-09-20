@@ -3699,6 +3699,7 @@ GameObject:
   - component: {fileID: 966574244}
   - component: {fileID: 966574245}
   - component: {fileID: 966574246}
+  - component: {fileID: 966574247}
   m_Layer: 0
   m_Name: GAME_MANAGER
   m_TagString: Untagged
@@ -3831,6 +3832,21 @@ MonoBehaviour:
   tutorialSpawnPoint: {fileID: 213277966}
   redPlatform: {fileID: 1822630156}
   bluePlatform: {fileID: 2041189892}
+--- !u!114 &966574247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966574238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b018c7c0149714eb18cd309b1b6f32d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReviewPrompter
+  minGamesPlayed: 2
+  minDaysSinceInstall: 0
+  minDaysBetweenPrompts: 0
 --- !u!1 &1037555846
 GameObject:
   m_ObjectHideFlags: 0

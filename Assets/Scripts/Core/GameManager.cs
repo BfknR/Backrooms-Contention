@@ -159,7 +159,8 @@ public class GameManager : MonoBehaviour
 
         uiManager.ShowGameOver(); // must be visible before the recap spawns its patients
         yield return StartCoroutine(recapController.PlayRecap(previousHighScore));
-
+        
+        ReviewPrompter.Instance.TryPrompt(true);
         InputBlocker.SetBlocking(false);
     }
 
