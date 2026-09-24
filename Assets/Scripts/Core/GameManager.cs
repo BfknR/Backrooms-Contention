@@ -102,7 +102,6 @@ public class GameManager : MonoBehaviour
                 foreach(PlatformZone platform in platforms) platform.Reset();
                 DifficultyController.Instance.StopTimer();
                 AnalyticsService.Instance.LogEvent("game_over", "score", ScoreManager.Instance.CurrentScore);
-                AdMobService.Instance.ShowInterstitial();
                 int previousHighScore = ScoreManager.Instance.HighScore;
                 ScoreManager.Instance.CheckHighScore();
                 StartCoroutine(PlayGameOverSequence(previousHighScore));
@@ -149,6 +148,8 @@ public class GameManager : MonoBehaviour
         // A patient releases itself once its death animation ends. Waiting on that state, rather than
         // counting death events, means a patient that never signals cannot stall the game over.
         yield return WaitUntilOrTimeout(() => others.TrueForAll(p => p.State == PatientState.Pooled), deathWaitTimeout);
+
+        AdMobService.Instance.ShowInterstitial();
 
         PatientPool.Instance.ReleaseAll(); // safety net for any stragglers not captured above
 
