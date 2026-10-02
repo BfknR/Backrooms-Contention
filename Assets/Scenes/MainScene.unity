@@ -859,7 +859,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &263714407
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3909,7 +3909,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40977b94ce36d43a69fb40fed702a13b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RemoveAdsPurchaseHandler
-  removeAdsButton: {fileID: 0}
+  removeAdsButton: {fileID: 587948835}
 --- !u!1 &921290854
 GameObject:
   m_ObjectHideFlags: 0
@@ -4280,12 +4280,14 @@ MonoBehaviour:
   recapController: {fileID: 1692301091}
   loadingScreenController: {fileID: 639685367}
   uiManager: {fileID: 2013023922}
-  platforms: []
+  platforms:
+  - {fileID: 1822630158}
+  - {fileID: 2041189894}
   wrongPlatformWarningDuration: 0.6
   deathStaggerDelay: 0.05
   deathWaitTimeout: 5
   debugForceTutorial: 0
-  debugSkipLoadingScreen: 1
+  debugSkipLoadingScreen: 0
 --- !u!114 &966574244
 MonoBehaviour:
   m_ObjectHideFlags: 0
