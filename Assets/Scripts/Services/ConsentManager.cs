@@ -8,6 +8,9 @@ public class ConsentManager : MonoBehaviour
 
     public event Action OnConsentReady;
 
+    // True once the consent flow has finished, whether or not it allows ads (declined, offline, or error).
+    public bool IsConsentFlowFinished { get; private set; }
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -31,6 +34,8 @@ public class ConsentManager : MonoBehaviour
         {
             // handle error
             Debug.LogError($"Consent info update error: {updateError.Message}");
+            IsConsentFlowFinished = true;
+            NotifyIfAdsAllowed(); // previously stored consent may still allow ads
             return;
         }
 
@@ -38,6 +43,12 @@ public class ConsentManager : MonoBehaviour
     }
 
     private void OnConsentFormDismissed(FormError formError)
+    {
+        IsConsentFlowFinished = true;
+        NotifyIfAdsAllowed();
+    }
+
+    private void NotifyIfAdsAllowed()
     {
         if(ConsentInformation.CanRequestAds())
             OnConsentReady?.Invoke();

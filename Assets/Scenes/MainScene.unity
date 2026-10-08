@@ -2451,6 +2451,7 @@ MonoBehaviour:
   idleAnimationname: idle
   minimumLoadDuration: 3
   fadeInDuration: 0.4
+  bannerWaitTimeout: 8
 --- !u!1 &648926099
 GameObject:
   m_ObjectHideFlags: 0
@@ -2682,7 +2683,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -41.735474, y: 34.942566}
+  m_AnchoredPosition: {x: -41.73535, y: 34.942566}
   m_SizeDelta: {x: -83.47, y: -69.8851}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &673299136
@@ -3896,7 +3897,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdMobService
   adConfig: {fileID: 11400000, guid: 7a6783e3c06c24cce95b23cb11d26907, type: 2}
-  showAdEveryNLosses: 3
+  showAdEveryNLosses: 2
 --- !u!114 &906910817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5191,26 +5192,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2110379596}
     m_Modifications:
-    - target: {fileID: 2098432947958552136, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2098432947958552136, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1428994888}
-    - target: {fileID: 2098432947958552136, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClick
-      objectReference: {fileID: 0}
-    - target: {fileID: 2098432947958552136, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SettingToggleButton, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2098432947958552136, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 2793653836901663376, guid: 17a290a24c417461689ccf5c43430402, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5305,17 +5286,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2793653836901663376, guid: 17a290a24c417461689ccf5c43430402, type: 3}
   m_PrefabInstance: {fileID: 1428994886}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1428994888 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7622054556085891353, guid: 17a290a24c417461689ccf5c43430402, type: 3}
-  m_PrefabInstance: {fileID: 1428994886}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca1dcdd9f7b13487e9de911c3f3feda2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SettingToggleButton
 --- !u!224 &1459329767 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2793653836901663376, guid: 17a290a24c417461689ccf5c43430402, type: 3}
@@ -5340,14 +5310,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2110379596}
     m_Modifications:
-    - target: {fileID: 2098432947958552136, guid: 6e7553e2a7d4140dea08b111cb5ad514, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1540557073}
-    - target: {fileID: 2098432947958552136, guid: 6e7553e2a7d4140dea08b111cb5ad514, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ToggleMusic
-      objectReference: {fileID: 0}
     - target: {fileID: 2793653836901663376, guid: 6e7553e2a7d4140dea08b111cb5ad514, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5491,14 +5453,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2110379596}
     m_Modifications:
-    - target: {fileID: 1042238677754041727, guid: 185c48286a6424b42a0cc871a3e8049e, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1540557073}
-    - target: {fileID: 1042238677754041727, guid: 185c48286a6424b42a0cc871a3e8049e, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ToggleSound
-      objectReference: {fileID: 0}
     - target: {fileID: 1306938248809166036, guid: 185c48286a6424b42a0cc871a3e8049e, type: 3}
       propertyPath: m_Name
       value: Main_Sound_Button
@@ -8565,10 +8519,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1245511924}
     m_Modifications:
-    - target: {fileID: 1042238677754041727, guid: 185c48286a6424b42a0cc871a3e8049e, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1540557073}
     - target: {fileID: 1306938248809166036, guid: 185c48286a6424b42a0cc871a3e8049e, type: 3}
       propertyPath: m_Name
       value: Pause_Sound_Button
@@ -8666,10 +8616,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1245511924}
     m_Modifications:
-    - target: {fileID: 2098432947958552136, guid: 6e7553e2a7d4140dea08b111cb5ad514, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1540557073}
     - target: {fileID: 2793653836901663376, guid: 6e7553e2a7d4140dea08b111cb5ad514, type: 3}
       propertyPath: m_Pivot.x
       value: 0

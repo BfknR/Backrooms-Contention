@@ -14,6 +14,7 @@ public class LoadingScreenController : MonoBehaviour
     [SerializeField] private string idleAnimationname = "Idle";
     [SerializeField] private float minimumLoadDuration = 3f;
     [SerializeField] private float fadeInDuration = 0.4f;
+    [SerializeField] private float bannerWaitTimeout = 8f;
 
     public event Action OnLoadingComplete;
 
@@ -40,6 +41,14 @@ public class LoadingScreenController : MonoBehaviour
         progressBarFill.fillAmount = 0.9f;
 
         while(!AllServicesReady()) yield return null;
+
+        // Hold the loading screen until the banner is ready, but never block the game on a slow or failing ad request.
+        float bannerWait = 0f;
+        while(!AdMobService.Instance.IsBannerReady && bannerWait < bannerWaitTimeout)
+        {
+            bannerWait += Time.deltaTime;
+            yield return null;
+        }
 
         progressBarFill.fillAmount = 1f;
         yield return new WaitForSeconds(0.15f);
@@ -71,7 +80,7 @@ public class LoadingScreenController : MonoBehaviour
 
     private bool AllServicesReady()
     {
-        return ConsentManager.Instance.CanRequestAds() 
+        return ConsentManager.Instance.IsConsentFlowFinished
             && AnalyticsService.Instance.IsReady;
     }
 }

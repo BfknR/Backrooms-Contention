@@ -70,6 +70,7 @@ public class GameManager : MonoBehaviour
         {
             // MainMenu is the default state, so SetState fires no event on first entry
             uiManager.ShowMainMenu();
+            AdMobService.Instance.ShowBanner();
             GameStateManager.Instance.SetState(GameState.MainMenu);
         }
     }
