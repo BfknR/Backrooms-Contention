@@ -1,14 +1,36 @@
-# Backrooms Contention Program
+<p align="center">
+  <img src="Assets/Art/Loading%20Screen/icon_small.png" width="120" alt="Backrooms Contention Program icon">
+</p>
 
-A fast, one-thumb arcade game for Android, built solo in Unity and C#.
+<h1 align="center">Backrooms Contention Program</h1>
 
-**[Get it on Google Play](https://play.google.com/store/apps/details?id=dev.ajproductions.backroomscontentionprogram)** · Released October 2026 · v1.0.3
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity-6000.3-000000?logo=unity&logoColor=white" alt="Unity 6000.3">
+  <img src="https://img.shields.io/badge/C%23-.NET-512BD4?logo=dotnet&logoColor=white" alt="C#">
+  <img src="https://img.shields.io/badge/Spine-3.8-FF4000" alt="Spine 3.8">
+  <img src="https://img.shields.io/badge/Firebase-Analytics-FFCA28?logo=firebase&logoColor=black" alt="Firebase Analytics">
+  <img src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" alt="Platform: Android">
+  <a href="https://play.google.com/store/apps/details?id=dev.ajproductions.backroomscontentionprogram"><img src="https://img.shields.io/badge/Google%20Play-live-414141?logo=googleplay&logoColor=white" alt="Live on Google Play"></a>
+  <img src="https://img.shields.io/badge/status-released%20v1.0.3-E8B400" alt="Status: released, v1.0.3">
+</p>
+
+A fast, one-thumb arcade game for Android, built solo in Unity and C#. Released on Google Play in October 2026.
 
 <!-- TODO: add 2-3 gameplay screenshots or a GIF, e.g. ![Gameplay](docs/gameplay.gif) -->
 
-## The game
+## Play it
+
+Get it on **[Google Play](https://play.google.com/store/apps/details?id=dev.ajproductions.backroomscontentionprogram)**.
 
 Infected entities walk out of two doors. Drag each one into the containment zone of its colour before its timer runs out. One wrong drop ends the run, and the game speeds up the longer you survive.
+
+## Features
+
+- **One-finger drag and drop** with haptics, screen shake and VHS-style post-processing.
+- **Difficulty that ramps up** over time: entities spawn faster and a second door opens.
+- **Interactive tutorial** with a talking guide character.
+- **End-of-run recap** that piles up every entity you contained, with confetti when you beat your record.
+- **Free with ads**, with a one-time "Remove Ads" purchase and GDPR consent handled through Google's UMP.
 
 ## Credits
 
