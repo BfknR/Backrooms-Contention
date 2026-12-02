@@ -1,0 +1,22 @@
+Copyright (c) 2026 Adrián Jaime Pastor. All rights reserved.
+
+This repository is published so the source code can be read as a portfolio
+sample. No license is granted to copy, modify, distribute, sell or publish
+the code, art, audio, animation or any other content in this repository,
+in whole or in part, without written permission from the copyright holder.
+
+Art and animation were created by a collaborator and remain their property.
+
+Third-party components included in this repository are not covered by this
+notice and stay under their own licenses:
+
+- Spine Runtimes (Assets/Spine/Runtime, Assets/Spine/Editor), Esoteric Software,
+  Spine Runtimes License Agreement
+- DOTween (Assets/Plugins/Demigiant), Daniele Giardini / Demigiant
+- Google Mobile Ads Unity Plugin (Assets/GoogleMobileAds), Apache License 2.0
+- Firebase Unity SDK (Assets/Firebase), Google
+- External Dependency Manager for Unity (Assets/ExternalDependencyManager), Apache License 2.0
+- Google Play Plugins for Unity (Assets/GooglePlayPlugins), Apache License 2.0
+- TextMesh Pro resources (Assets/TextMesh Pro), Unity Technologies
+- Darumadrop One font (Assets/Fonts), SIL Open Font License 1.1
+- Unity packages listed in Packages/manifest.json, under the Unity Companion License

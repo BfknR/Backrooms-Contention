@@ -108,4 +108,12 @@ InitTestScene*.unity*
 
 # Claude Code local settings
 .claude/
-.DS_Store
+**/.DS_Store
+
+# Generated solution files (new .slnx format)
+*.slnx
+
+# Signing keys (never commit). Keystore/ holds a local symlink to the real keystore.
+/[Kk]eystore/
+*.keystore
+*.jks
