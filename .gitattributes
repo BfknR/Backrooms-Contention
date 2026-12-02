@@ -149,3 +149,6 @@ Packages/packages-lock.json linguist-generated
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
 *.bundle filter=lfs diff=lfs merge=lfs -text
+
+# README images: keep out of LFS so GitHub always renders them
+docs/** -filter -diff -merge -text

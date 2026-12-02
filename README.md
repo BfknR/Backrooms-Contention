@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Assets/Art/Loading%20Screen/icon_small.png" width="120" alt="Backrooms Contention Program icon">
+  <img src="docs/icon.png" width="120" alt="Backrooms Contention Program icon">
 </p>
 
 <h1 align="center">Backrooms Contention Program</h1>
@@ -14,13 +14,22 @@
   <img src="https://img.shields.io/badge/status-released%20v1.0.3-E8B400" alt="Status: released, v1.0.3">
 </p>
 
-A fast, one-thumb arcade game for Android, built solo in Unity and C#. Released on Google Play in October 2026.
+A fast, one-thumb arcade game for Android, built in Unity and C#, with art by Daniel Caparrós. Released on Google Play in October 2026.
 
-<!-- TODO: add 2-3 gameplay screenshots or a GIF, e.g. ![Gameplay](docs/gameplay.gif) -->
+<p align="center">
+  <img src="docs/key-art.jpg" alt="Backrooms Contention Program key art">
+</p>
 
 ## Play it
 
-Get it on **[Google Play](https://play.google.com/store/apps/details?id=dev.ajproductions.backroomscontentionprogram)**.
+Get it on **[Google Play](https://play.google.com/store/apps/details?id=dev.ajproductions.backroomscontentionprogram)**, or watch the **[gameplay video](https://www.youtube.com/watch?v=XZNGgT-ZnC8)**.
+
+<p align="center">
+  <img src="docs/screenshot-1.jpg" width="24%" alt="Store screenshot 1">
+  <img src="docs/screenshot-2.jpg" width="24%" alt="Store screenshot 2">
+  <img src="docs/screenshot-3.jpg" width="24%" alt="Store screenshot 3">
+  <img src="docs/screenshot-4.jpg" width="24%" alt="Store screenshot 4">
+</p>
 
 Infected entities walk out of two doors. Drag each one into the containment zone of its colour before its timer runs out. One wrong drop ends the run, and the game speeds up the longer you survive.
 
@@ -35,7 +44,8 @@ Infected entities walk out of two doors. Drag each one into the containment zone
 ## Credits
 
 - **Design, programming, audio and release:** Adrián Jaime Pastor
-- **Art and animation:** <!-- TODO: artist name and link -->
+- **Art and animation:** Daniel Caparrós
+- **VHS effect:** [VHSEffectURP](https://github.com/zulubo/VHSEffectURP) by Zach Tsiakalis-Brown (MIT)
 
 ## Stack
 
@@ -67,7 +77,7 @@ All game code lives in [`Assets/Scripts`](Assets/Scripts):
 Other project code:
 
 - [`Assets/Editor`](Assets/Editor): build-time checks.
-- [`Assets/VHSEffectURP`](Assets/VHSEffectURP): a URP renderer feature and volume component for the VHS screen effect, written for Render Graph.
+- [`Assets/VHSEffectURP`](Assets/VHSEffectURP): the VHS screen effect, used unmodified from [zulubo/VHSEffectURP](https://github.com/zulubo/VHSEffectURP) under the MIT license.
 
 ## Technical notes
 

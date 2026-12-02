@@ -5,13 +5,15 @@ sample. No license is granted to copy, modify, distribute, sell or publish
 the code, art, audio, animation or any other content in this repository,
 in whole or in part, without written permission from the copyright holder.
 
-Art and animation were created by a collaborator and remain their property.
+Art and animation were created by Daniel Caparrós and remain the artist's property.
 
 Third-party components included in this repository are not covered by this
 notice and stay under their own licenses:
 
 - Spine Runtimes (Assets/Spine/Runtime, Assets/Spine/Editor), Esoteric Software,
   Spine Runtimes License Agreement
+- VHSEffectURP (Assets/VHSEffectURP), Zach Tsiakalis-Brown, MIT License
+  (see Assets/VHSEffectURP/LICENSE)
 - DOTween (Assets/Plugins/Demigiant), Daniele Giardini / Demigiant
 - Google Mobile Ads Unity Plugin (Assets/GoogleMobileAds), Apache License 2.0
 - Firebase Unity SDK (Assets/Firebase), Google
